@@ -6,7 +6,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private GameObject previousNearestCrop = null;
     public float highlightDistance = 2f;
 
-    float timerForDestroy = 3f;
     void Start()
     {
         
@@ -36,7 +35,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     void Update()
     {
-        timerForDestroy -= Time.deltaTime;
         GameObject closestCrop = FindNearestCrop();
         GameObject targetCrop = null;
 
@@ -78,11 +76,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
             }
         }
         
-        if (targetCrop != null && Keyboard.current.eKey.isPressed && timerForDestroy <= 0f)
+        if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
-           
+            moneyManager.Instance.AddMoney(10);
             Destroy(targetCrop);
-            timerForDestroy = 3f;
             previousNearestCrop = null;
             targetCrop = null;
             return;
