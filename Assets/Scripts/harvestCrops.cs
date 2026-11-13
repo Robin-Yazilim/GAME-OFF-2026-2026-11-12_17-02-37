@@ -8,13 +8,13 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     void Start()
     {
-        
+
     }
 
     public GameObject FindNearestCrop()
     {
         GameObject[] crops = GameObject.FindGameObjectsWithTag("crop");
-        
+
         GameObject nearestCrop = null;
         float shortestDistance = Mathf.Infinity;
         Vector2 currentPos = transform.position;
@@ -41,41 +41,41 @@ public class NewMonoBehaviourScript : MonoBehaviour
         if (closestCrop != null)
         {
             float distanceToCrop = Vector2.Distance(transform.position, closestCrop.transform.position);
-            
-       
+
+
             if (distanceToCrop < highlightDistance)
             {
                 targetCrop = closestCrop;
             }
         }
 
-      
+
         if (targetCrop != previousNearestCrop)
         {
-         
+
             if (previousNearestCrop != null)
             {
                 SpriteRenderer oldRenderer = previousNearestCrop.GetComponent<SpriteRenderer>();
                 if (oldRenderer != null)
                 {
-                    oldRenderer.color = Color.red; 
+                    oldRenderer.color = new Color(1f, 1f, 1f, 0f);
                 }
             }
 
-            
+
             previousNearestCrop = targetCrop;
         }
 
-       
+
         if (targetCrop != null)
         {
             SpriteRenderer cropRenderer = targetCrop.GetComponent<SpriteRenderer>();
             if (cropRenderer != null)
             {
-                cropRenderer.color = Color.green; 
+                cropRenderer.color = Color.white;
             }
         }
-        
+
         if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             moneyManager.Instance.AddMoney(10);
@@ -83,7 +83,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             previousNearestCrop = null;
             targetCrop = null;
             return;
-        
+
         }
     }
 }
