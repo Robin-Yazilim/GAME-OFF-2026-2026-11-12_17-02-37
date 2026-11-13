@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
     private GameObject previousNearestCrop = null;
     public float highlightDistance = 2f;
 
+    float timerForDestroy = 3f;
     void Start()
     {
         
@@ -34,10 +36,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     void Update()
     {
+        timerForDestroy -= Time.deltaTime;
         GameObject closestCrop = FindNearestCrop();
         GameObject targetCrop = null;
 
-        // If a crop was found, check how far away it is
         if (closestCrop != null)
         {
             float distanceToCrop = Vector2.Distance(transform.position, closestCrop.transform.position);
@@ -74,6 +76,17 @@ public class NewMonoBehaviourScript : MonoBehaviour
             {
                 cropRenderer.color = Color.green; 
             }
+        }
+        
+        if (targetCrop != null && Keyboard.current.eKey.isPressed && timerForDestroy <= 0f)
+        {
+           
+            Destroy(targetCrop);
+            timerForDestroy = 3f;
+            previousNearestCrop = null;
+            targetCrop = null;
+            return;
+        
         }
     }
 }
