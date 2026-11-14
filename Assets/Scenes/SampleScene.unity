@@ -351,7 +351,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3882703328556469319, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
       propertyPath: m_Name
-      value: Crop default (3)
+      value: crop4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -492,7 +492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3882703328556469319, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
       propertyPath: m_Name
-      value: Crop default (2)
+      value: crop3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -547,14 +547,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 557899865170726332, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 557899865170726332, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
+      propertyPath: m_Color.r
+      value: 0.095268965
+      objectReference: {fileID: 0}
     - target: {fileID: 3882703328556469319, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
       propertyPath: m_Name
-      value: Crop default
+      value: crop1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2990772167253928509, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1551879437}
   m_SourcePrefab: {fileID: 100100000, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
 --- !u!1001 &1520941301
 PrefabInstance:
@@ -606,13 +617,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3882703328556469319, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
       propertyPath: m_Name
-      value: Crop default (1)
+      value: crop2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
+--- !u!1 &1551879435 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2990772167253928509, guid: f04b35535c7404ef688e0179ff1b2d6d, type: 3}
+  m_PrefabInstance: {fileID: 1319163334}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1551879437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551879435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec89451d839ba06448eef96401d34d9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::cloneTest
 --- !u!1001 &5986641307943911253
 PrefabInstance:
   m_ObjectHideFlags: 0

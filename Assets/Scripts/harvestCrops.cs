@@ -78,7 +78,23 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            moneyManager.Instance.AddMoney(10);
+            if (targetCrop.name == "crop1" || targetCrop.name == "crop1(Clone)")
+            {
+                moneyManager.Instance.AddMoney(5);
+            }
+            else if (targetCrop.name == "crop2" || targetCrop.name == "crop2(Clone)")
+            {
+                moneyManager.Instance.AddMoney(10);
+            }
+            else if (targetCrop.name == "crop3" || targetCrop.name == "crop3(Clone)")
+            {
+                moneyManager.Instance.AddMoney(20);
+            }
+            else if (targetCrop.name == "crop4" || targetCrop.name == "crop4(Clone)")
+            {
+                moneyManager.Instance.AddMoney(30);
+            }
+            
             Destroy(targetCrop);
             previousNearestCrop = null;
             targetCrop = null;
