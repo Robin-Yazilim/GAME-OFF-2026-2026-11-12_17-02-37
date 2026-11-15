@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - crop
+  - Background
   layers:
   - Default
   - TransparentFX
