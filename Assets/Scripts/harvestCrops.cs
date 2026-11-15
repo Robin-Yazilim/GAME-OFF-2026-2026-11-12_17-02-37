@@ -78,6 +78,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
+
             if (targetCrop.name == "crop1" || targetCrop.name == "crop1(Clone)")
             {
                 moneyManager.Instance.AddMoney(5);
@@ -94,7 +95,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             {
                 moneyManager.Instance.AddMoney(30);
             }
-            
+
             Destroy(targetCrop);
             previousNearestCrop = null;
             targetCrop = null;
@@ -103,3 +104,5 @@ public class NewMonoBehaviourScript : MonoBehaviour
         }
     }
 }
+
+//Crop Types'ı salladım simdilik gerçek tipleriyle değiştirek sonra

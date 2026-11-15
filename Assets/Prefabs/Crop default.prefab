@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5388187617754946573}
   - component: {fileID: 614909335716680102}
   m_Layer: 0
-  m_Name: Square
+  m_Name: CropColor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 127775548232958580}
   - component: {fileID: 557899865170726332}
+  - component: {fileID: 1719526675943602295}
   m_Layer: 0
   m_Name: Crop default
   m_TagString: crop
@@ -183,3 +184,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1719526675943602295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3882703328556469319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06e7e906e3dd249b5a28b42f3aefe3c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  crop: {fileID: 3882703328556469319}
+  CropColor: {fileID: 614909335716680102}
+  CropTypes: 0
+  CropAmount: 1
