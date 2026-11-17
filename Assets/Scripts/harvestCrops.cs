@@ -38,6 +38,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         GameObject closestCrop = FindNearestCrop();
         GameObject targetCrop = null;
 
+
         if (closestCrop != null)
         {
             float distanceToCrop = Vector2.Distance(transform.position, closestCrop.transform.position);
@@ -78,29 +79,31 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
+            cropTypes crop = targetCrop.GetComponent<cropTypes>();
+            if (crop.isPickable)
+            {
+                if (targetCrop.name == "crop1" || targetCrop.name == "crop1(Clone)")
+                {
+                    moneyManager.Instance.AddMoney(5);
+                }
+                else if (targetCrop.name == "crop2" || targetCrop.name == "crop2(Clone)")
+                {
+                    moneyManager.Instance.AddMoney(10);
+                }
+                else if (targetCrop.name == "crop3" || targetCrop.name == "crop3(Clone)")
+                {
+                    moneyManager.Instance.AddMoney(20);
+                }
+                else if (targetCrop.name == "crop4" || targetCrop.name == "crop4(Clone)")
+                {
+                    moneyManager.Instance.AddMoney(30);
+                }
 
-            if (targetCrop.name == "crop1" || targetCrop.name == "crop1(Clone)")
-            {
-                moneyManager.Instance.AddMoney(5);
+                Destroy(targetCrop);
+                previousNearestCrop = null;
+                targetCrop = null;
+                return;
             }
-            else if (targetCrop.name == "crop2" || targetCrop.name == "crop2(Clone)")
-            {
-                moneyManager.Instance.AddMoney(10);
-            }
-            else if (targetCrop.name == "crop3" || targetCrop.name == "crop3(Clone)")
-            {
-                moneyManager.Instance.AddMoney(20);
-            }
-            else if (targetCrop.name == "crop4" || targetCrop.name == "crop4(Clone)")
-            {
-                moneyManager.Instance.AddMoney(30);
-            }
-
-            Destroy(targetCrop);
-            previousNearestCrop = null;
-            targetCrop = null;
-            return;
-
         }
     }
 }
