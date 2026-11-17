@@ -216,4 +216,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cropGrowth
   cropAttributes: {fileID: 1719526675943602295}
+  CropColor: {fileID: 614909335716680102}
   cropTimer: 0
