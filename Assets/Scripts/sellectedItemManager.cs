@@ -7,9 +7,9 @@ public class sellectedItemUIManager : MonoBehaviour
     public GameObject player;
     public Vector3 offset = new Vector3(7.5f, -3.5f, 0f);
     private bool item_active;
-    public int qKeyPressCount = 0;
+    private int qKeyPressCount = 0;
     private SpriteRenderer itemColor;
-    public string sellectedItemName;
+    public static string sellectedItemName = "";
 
     void Start()
     {
