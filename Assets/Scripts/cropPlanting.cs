@@ -67,7 +67,7 @@ public class cropPlanting : MonoBehaviour
         GameObject[] Tiles = GameObject.FindGameObjectsWithTag("Tile");
 
         GameObject closestTile = null;
-        float shortestDistance = Mathf.Infinity;
+        float shortestDistance = 1f;
         Vector2 currentPos = transform.position;
 
         foreach (GameObject tile in Tiles)
