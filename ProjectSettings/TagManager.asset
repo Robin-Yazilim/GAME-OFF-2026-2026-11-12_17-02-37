@@ -6,6 +6,7 @@ TagManager:
   tags:
   - crop
   - Background
+  - Tile
   layers:
   - Default
   - TransparentFX

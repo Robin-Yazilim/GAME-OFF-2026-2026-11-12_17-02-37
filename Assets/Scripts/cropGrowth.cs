@@ -12,7 +12,7 @@ public class cropGrowth : MonoBehaviour
     void Start()
     {
         cropTimer = 0f;
-        CropAlpha = 255f;
+        CropAlpha = 255f; // bu niye var anamadım
 
 
     }
@@ -23,7 +23,7 @@ public class cropGrowth : MonoBehaviour
         if (!cropAttributes.isPickable)
         {
             cropTimer += Time.deltaTime;
-            cropTimer += Time.deltaTime;
+            
 
             float growthPercentage =
                 cropTimer / cropAttributes.cropGrowtime;

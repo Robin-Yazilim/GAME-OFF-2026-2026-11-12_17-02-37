@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1126862078910204315}
   - component: {fileID: 3151686412998914483}
+  - component: {fileID: -7742809322949514820}
   m_Layer: 0
   m_Name: tile
   m_TagString: Tile
@@ -183,3 +184,15 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &-7742809322949514820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5528283933802908655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7af3a6ac27e613c449fde91c2d4330b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::tileManager

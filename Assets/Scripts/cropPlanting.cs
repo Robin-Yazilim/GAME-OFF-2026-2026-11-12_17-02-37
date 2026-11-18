@@ -9,48 +9,64 @@ public class cropPlanting : MonoBehaviour
     public GameObject crop3;
     public GameObject crop4;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
-        nearestTile = FindNearestTile();
-        Vector2 nearestTilePosition = nearestTile.transform.position;
-        string sellectedItemName = sellectedItemUIManager.sellectedItemName;
         if (Keyboard.current == null) return;
+
+        nearestTile = FindNearestTile();
         if (nearestTile == null) return;
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemName == "Carrot")
+
+
+        tileManager tileComponent = nearestTile.GetComponent<tileManager>();
+
+    
+        if (tileComponent != null && tileComponent.isPlanted) return;
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            Debug.Log("Carrot planted");
-            Instantiate(crop1, nearestTilePosition, Quaternion.identity);
+            Vector2 nearestTilePosition = nearestTile.transform.position;
+            string sellectedItemName = sellectedItemUIManager.sellectedItemName;
+
+            GameObject plantedCrop = null;
+
+            if (sellectedItemName == "Carrot")
+            {
+                Debug.Log("Carrot planted");
+                plantedCrop = Instantiate(crop1, nearestTilePosition, Quaternion.identity);
+            }
+            else if (sellectedItemName == "Pooootato")
+            {
+                Debug.Log("Pooootato planted");
+                plantedCrop = Instantiate(crop2, nearestTilePosition, Quaternion.identity);
+            }
+            else if (sellectedItemName == "Beetroot")
+            {
+                Debug.Log("Beetroot planted");
+                plantedCrop = Instantiate(crop3, nearestTilePosition, Quaternion.identity);
+            }
+            else if (sellectedItemName == "Lettuce")
+            {
+                Debug.Log("Lettuce planted");
+                plantedCrop = Instantiate(crop4, nearestTilePosition, Quaternion.identity);
+            }
+            if (plantedCrop != null && tileComponent != null)
+            {
+                tileComponent.isPlanted = true;
+                plantedCrop.transform.SetParent(nearestTile.transform);
+            }
         }
-        else if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemName == "Pooootato")
-        {
-            Debug.Log("Pooootato planted");
-            Instantiate(crop2, nearestTilePosition, Quaternion.identity);
-        }
-        else if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemName == "Beetroot")
-        {
-            Debug.Log("Beetroot planted");
-            Instantiate(crop3, nearestTilePosition, Quaternion.identity);
-        }
-        else if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemName == "Lettuce")
-        {
-            Debug.Log("Lettuce planted");
-            Instantiate(crop4, nearestTilePosition, Quaternion.identity);
-        }
-       
-        
     }
+
     public GameObject FindNearestTile()
     {
         GameObject[] Tiles = GameObject.FindGameObjectsWithTag("Tile");
 
-        GameObject nearestTile = null;
+        GameObject closestTile = null;
         float shortestDistance = Mathf.Infinity;
         Vector2 currentPos = transform.position;
 
@@ -61,10 +77,10 @@ public class cropPlanting : MonoBehaviour
             if (distance < shortestDistance)
             {
                 shortestDistance = distance;
-                nearestTile = tile;
+                closestTile = tile;
             }
         }
 
-        return nearestTile;
+        return closestTile;
     }
 }

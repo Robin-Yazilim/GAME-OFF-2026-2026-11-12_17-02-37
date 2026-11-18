@@ -82,6 +82,16 @@ public class NewMonoBehaviourScript : MonoBehaviour
             cropTypes crop = targetCrop.GetComponent<cropTypes>();
             if (crop.isPickable)
             {
+                Transform parentTransform = targetCrop.transform.parent;
+                if (parentTransform != null)
+                {
+                    tileManager tileComponent = parentTransform.GetComponent<tileManager>();
+                    if (tileComponent != null)
+                    {
+                        tileComponent.isPlanted = false; 
+                    }
+                }
+
                 if (targetCrop.name == "crop1" || targetCrop.name == "crop1(Clone)")
                 {
                     moneyManager.Instance.AddMoney(5);
