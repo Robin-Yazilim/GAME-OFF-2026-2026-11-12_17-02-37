@@ -44,7 +44,7 @@ public class cropTypes : MonoBehaviour
                 case CropTypes.Lettuce:
                     crop.name = "crop4";
                     cropGrowtime = cropGrowtime * 2.5f;
-                    CropColor.color = Color.green;
+                    CropColor.color = Color.blue;
                     isPickable = false;
                     break;
             }

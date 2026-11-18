@@ -34,11 +34,15 @@ public class cropGrowth : MonoBehaviour
             }
             else if (growthPercentage <= 0.25f)
             {
-                SetAlpha(0.33f);
+                SetAlpha(0.3f);
             }
             else if (growthPercentage <= 0.5f)
             {
-                SetAlpha(0.5f);
+                SetAlpha(0.45f);
+            }
+            else if (growthPercentage <= 0.99f)
+            {
+                SetAlpha(0.7f);
             }
             else
             {

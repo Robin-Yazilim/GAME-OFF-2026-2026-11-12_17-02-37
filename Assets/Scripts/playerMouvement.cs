@@ -22,7 +22,6 @@ public class playerMouvement : MonoBehaviour
     {
         if (Keyboard.current == null) return;
 
-        // 1. Move normally
         if (Keyboard.current.wKey.isPressed)
             transform.Translate(Vector3.up * Time.deltaTime * speed);
 
@@ -35,7 +34,6 @@ public class playerMouvement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed)
             transform.Translate(Vector3.right * Time.deltaTime * speed);
 
-        // 2. Keep the player inside the background's boundaries
         if (backgroundCollider != null)
         {
             Bounds Background_Bounds = backgroundCollider.bounds;
