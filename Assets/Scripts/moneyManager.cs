@@ -9,7 +9,6 @@ public class moneyManager : MonoBehaviour
 
     void Awake()
     {
-        // Singleton ayarı: Sahhnede tek bir moneyManager olmasını sağlar
         if (Instance == null)
         {
             Instance = this;
@@ -24,6 +23,5 @@ public class moneyManager : MonoBehaviour
     public void AddMoney(int amount)
     {
         money += amount;
-        Debug.Log("money:" + money);
     }
 }
