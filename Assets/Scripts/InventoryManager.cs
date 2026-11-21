@@ -4,6 +4,7 @@ using TMPro;
 public class InventoryManager : MonoBehaviour
 {
     public GameObject sellectedItemObject;
+    public GameObject invPannel;
     private bool item_active;
     private int qKeyPressCount = 0;
     private SpriteRenderer itemColor;
@@ -14,15 +15,17 @@ public class InventoryManager : MonoBehaviour
     public static int seed3Amount = 5;
     public static int seed4Amount = 5;
     public static int sellectedSeedAmount = 0;
-    
+
 
     void Start()
     {
+
         itemColor = sellectedItemObject.GetComponent<SpriteRenderer>();
         sellectedItemObject.SetActive(false);
         item_active = false;
         seedAmountText.gameObject.SetActive(false);
     }
+
     void Update()
     {
         if (!item_active && Keyboard.current.qKey.wasPressedThisFrame)
