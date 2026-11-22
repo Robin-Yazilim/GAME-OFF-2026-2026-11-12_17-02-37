@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using TMPro;
 using System.Reflection;
 
-public class InventoryManager2 : MonoBehaviour
+public class ShopManager : MonoBehaviour
 {
     public GameObject invPannel;
     private bool item_active;
