@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using TMPro;
 using System.Reflection;
 
-public class InventoryManager2 : MonoBehaviour
+public class ShopManager : MonoBehaviour
 {
     public GameObject invPannel;
     private bool item_active;
@@ -13,6 +13,7 @@ public class InventoryManager2 : MonoBehaviour
     public static string sellectedItemName = "";
     private TextMeshProUGUI seedAmountText;
     private Image background;
+    private GameObject description;
     public static int seed1Amount = 5;
     public static int seed2Amount = 5;
     public static int seed3Amount = 5;
@@ -158,10 +159,15 @@ public class InventoryManager2 : MonoBehaviour
             {
                 background = slots[i].transform.GetChild(1).GetComponent<Image>();
                 background.color = new Color(0f, 0.7877651f, 0.8584906f);
+                description = slots[i].transform.GetChild(3).gameObject;
+                description.SetActive(false);
             }
         }
         background = slots[j].transform.GetChild(1).GetComponent<Image>();
         background.color = new Color(0.51691f, 0.8737083f, 0.9056604f);
+        description = slots[j].transform.GetChild(3).gameObject;
+        description.SetActive(true);
+
     }
     void Update()
     {
@@ -169,12 +175,16 @@ public class InventoryManager2 : MonoBehaviour
         {
             invPannel.SetActive(true);
             item_active = true;
+            description = slots[7].transform.GetChild(3).gameObject;
+            description.SetActive(false);
 
         }
         else if (invPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
             invPannel.SetActive(false);
             item_active = false;
+            description = slots[7].transform.GetChild(3).gameObject;
+            description.SetActive(false);
 
         }
         if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
@@ -200,6 +210,26 @@ public class InventoryManager2 : MonoBehaviour
         {
 
             ChangeBackground(3);
+        }
+        else if (item_active && Keyboard.current.digit5Key.wasPressedThisFrame)
+        {
+
+            ChangeBackground(4);
+        }
+        else if (item_active && Keyboard.current.digit6Key.wasPressedThisFrame)
+        {
+
+            ChangeBackground(5);
+        }
+        else if (item_active && Keyboard.current.digit7Key.wasPressedThisFrame)
+        {
+
+            ChangeBackground(6);
+        }
+        else if (item_active && Keyboard.current.digit8Key.wasPressedThisFrame)
+        {
+
+            ChangeBackground(7);
         }
 
         /*
