@@ -16,8 +16,8 @@ public class cropPlanting : MonoBehaviour
 
     void Update()
     {
-        int sellectedseedAmount = InventoryManager.sellectedSeedAmount;
-        sellectedItemName = InventoryManager.sellectedItemName;
+        int sellectedseedAmount = seedManager.sellectedSeedAmount;
+        sellectedItemName = seedManager.sellectedItemName;
         if (Keyboard.current == null) return;
 
         nearestTile = FindNearestTile();
@@ -32,7 +32,7 @@ public class cropPlanting : MonoBehaviour
         if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedseedAmount > 0)
         {
             Vector2 nearestTilePosition = nearestTile.transform.position;
-            string sellectedItemName = InventoryManager.sellectedItemName;
+            string sellectedItemName = seedManager.sellectedItemName;
 
             GameObject plantedCrop = null;
 
@@ -60,19 +60,19 @@ public class cropPlanting : MonoBehaviour
             
             if (sellectedItemName == "Carrot")
             {
-                InventoryManager.seed1Amount--;
+                seedManager.seed1Amount--;
             }
             else if (sellectedItemName == "Pooootato")
             {
-                InventoryManager.seed2Amount--;
+                seedManager.seed2Amount--;
             }
             else if (sellectedItemName == "Beetroot")
             {
-                InventoryManager.seed3Amount--;
+                seedManager.seed3Amount--;
             }
             else if (sellectedItemName == "Lettuce")
             {
-                InventoryManager.seed4Amount--;
+                seedManager.seed4Amount--;
             }
            
         }

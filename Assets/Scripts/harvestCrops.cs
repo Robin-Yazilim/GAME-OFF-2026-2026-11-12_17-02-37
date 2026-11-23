@@ -1,10 +1,20 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
     private GameObject previousNearestCrop = null;
     public float highlightDistance = 2f;
+    public static int crop1Amount = 0;
+    public static int crop2Amount = 0;
+    public static int crop3Amount = 0;
+    public static int crop4Amount = 0;
+    public TextMeshProUGUI crop1AmountText;
+    public TextMeshProUGUI crop2AmountText;
+    public TextMeshProUGUI crop3AmountText;
+    public TextMeshProUGUI crop4AmountText;
+
 
     void Start()
     {
@@ -94,19 +104,19 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
                 if (targetCrop.name == "crop1" || targetCrop.name == "crop1(Clone)")
                 {
-                    moneyManager.Instance.AddMoney(5);
+                    crop1Amount++;
                 }
                 else if (targetCrop.name == "crop2" || targetCrop.name == "crop2(Clone)")
                 {
-                    moneyManager.Instance.AddMoney(10);
+                    crop2Amount++;
                 }
                 else if (targetCrop.name == "crop3" || targetCrop.name == "crop3(Clone)")
                 {
-                    moneyManager.Instance.AddMoney(20);
+                    crop3Amount++;
                 }
                 else if (targetCrop.name == "crop4" || targetCrop.name == "crop4(Clone)")
                 {
-                    moneyManager.Instance.AddMoney(30);
+                    crop4Amount++;
                 }
 
                 Destroy(targetCrop);
@@ -115,6 +125,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 return;
             }
         }
+        crop1AmountText.text = crop1Amount.ToString();
+        crop2AmountText.text = crop2Amount.ToString();
+        crop3AmountText.text = crop3Amount.ToString();
+        crop4AmountText.text = crop4Amount.ToString();
     }
 }
 

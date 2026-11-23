@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
-public class InventoryManager : MonoBehaviour
+public class seedManager : MonoBehaviour
 {
     public GameObject sellectedItemObject;
     public GameObject invPannel;
