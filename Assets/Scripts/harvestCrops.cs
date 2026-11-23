@@ -125,10 +125,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 return;
             }
         }
-        crop1AmountText.text = crop1Amount.ToString();
-        crop2AmountText.text = crop2Amount.ToString();
-        crop3AmountText.text = crop3Amount.ToString();
-        crop4AmountText.text = crop4Amount.ToString();
+        if (crop1AmountText != null && crop2AmountText != null && crop3AmountText != null && crop4AmountText != null)
+        {
+            crop1AmountText.text = crop1Amount.ToString();
+            crop2AmountText.text = crop2Amount.ToString();
+            crop3AmountText.text = crop3Amount.ToString();
+            crop4AmountText.text = crop4Amount.ToString();
+        }
+        
+
     }
 }
 
