@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class cropPlanting : MonoBehaviour
 {
-    private GameObject nearestTile;
+    public static GameObject nearestTile;
     public GameObject crop1;
     public GameObject crop2;
     public GameObject crop3;
@@ -16,7 +16,7 @@ public class cropPlanting : MonoBehaviour
 
     void Update()
     {
-        int sellectedseedAmount = seedManager.sellectedSeedAmount;
+        int sellectedItemAmount = seedManager.sellectedItemAmount;
         sellectedItemName = seedManager.sellectedItemName;
         if (Keyboard.current == null) return;
 
@@ -27,10 +27,9 @@ public class cropPlanting : MonoBehaviour
         tileManager tileComponent = nearestTile.GetComponent<tileManager>();
 
     
-        if (tileComponent != null && tileComponent.isPlanted) return;
-
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedseedAmount > 0)
-        {
+        if (tileComponent != null && tileComponent.isPlanted == false){
+            if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
+            {
             Vector2 nearestTilePosition = nearestTile.transform.position;
             string sellectedItemName = seedManager.sellectedItemName;
 
@@ -39,43 +38,39 @@ public class cropPlanting : MonoBehaviour
             if (sellectedItemName == "Carrot")
             {
                 plantedCrop = Instantiate(crop1, nearestTilePosition, Quaternion.identity);
-            }
-            else if (sellectedItemName == "Pooootato")
-            {
-                plantedCrop = Instantiate(crop2, nearestTilePosition, Quaternion.identity);
-            }
-            else if (sellectedItemName == "Beetroot")
-            {
-                plantedCrop = Instantiate(crop3, nearestTilePosition, Quaternion.identity);
-            }
-            else if (sellectedItemName == "Lettuce")
-            {
-                plantedCrop = Instantiate(crop4, nearestTilePosition, Quaternion.identity);
-            }
-            if (plantedCrop != null && tileComponent != null)
-            {
-                tileComponent.isPlanted = true;
-                plantedCrop.transform.SetParent(nearestTile.transform);
-            }
-            
-            if (sellectedItemName == "Carrot")
-            {
                 seedManager.seed1Amount--;
             }
             else if (sellectedItemName == "Pooootato")
             {
+                plantedCrop = Instantiate(crop2, nearestTilePosition, Quaternion.identity);
                 seedManager.seed2Amount--;
             }
             else if (sellectedItemName == "Beetroot")
             {
+                plantedCrop = Instantiate(crop3, nearestTilePosition, Quaternion.identity);
                 seedManager.seed3Amount--;
             }
             else if (sellectedItemName == "Lettuce")
             {
+                plantedCrop = Instantiate(crop4, nearestTilePosition, Quaternion.identity);
                 seedManager.seed4Amount--;
             }
+            if (plantedCrop != null && tileComponent != null && sellectedItemName != "fertiliser")
+            {
+                tileComponent.isPlanted = true;
+                plantedCrop.transform.SetParent(nearestTile.transform);
+            }
            
+            }
         }
+        if (sellectedItemName == "fertiliser" && Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
+            {
+                if (tileComponent != null && tileComponent.isPlanted)
+                {
+                    tileComponent.isFertilized = true;
+                    seedManager.fertiliserAmount--;
+                }
+            }
     }
 
     public GameObject FindNearestTile()

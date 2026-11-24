@@ -14,7 +14,8 @@ public class seedManager : MonoBehaviour
     public static int seed2Amount = 5;
     public static int seed3Amount = 5;
     public static int seed4Amount = 5;
-    public static int sellectedSeedAmount = 0;
+    public static int fertiliserAmount = 5;
+    public static int sellectedItemAmount = 0;
 
 
     void Start()
@@ -36,25 +37,30 @@ public class seedManager : MonoBehaviour
         }
         if (item_active && Keyboard.current.qKey.wasPressedThisFrame)
         {
-            if (qKeyPressCount % 4 == 0)
+            if (qKeyPressCount % 5 == 0)
             {
                 itemColor.color = new Color(1f, 0.5f, 0f);// 2d assetlerle değiştiririz
                 sellectedItemName = "Carrot";
             }
-            else if (qKeyPressCount % 4 == 1)
+            else if (qKeyPressCount % 5 == 1)
             {
                 itemColor.color = new Color(0.8f, 0.7f, 0.5f);
                 sellectedItemName = "Pooootato";
             }
-            else if (qKeyPressCount % 4 == 2)
+            else if (qKeyPressCount % 5 == 2)
             {
                 itemColor.color = new Color(0.6f, 0.1f, 0.3f);
                 sellectedItemName = "Beetroot";
             }
-            else if (qKeyPressCount % 4 == 3)
+            else if (qKeyPressCount % 5 == 3)
+            {
+                itemColor.color = new Color(0f, 1f, 0f);
+                sellectedItemName = "Lettuce";
+            }
+            else if (qKeyPressCount % 5 == 4)
             {
                 itemColor.color = new Color(0f, 0f, 1f);
-                sellectedItemName = "Lettuce";
+                sellectedItemName = "fertiliser";
             }
             qKeyPressCount++;
         }
@@ -62,24 +68,29 @@ public class seedManager : MonoBehaviour
 
         if (sellectedItemName == "Carrot")
         {
-            sellectedSeedAmount = seed1Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
+            sellectedItemAmount = seed1Amount;
+            seedAmountText.text = sellectedItemAmount.ToString();
 
         }
         else if (sellectedItemName == "Pooootato")
         {
-            sellectedSeedAmount = seed2Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
+            sellectedItemAmount = seed2Amount;
+            seedAmountText.text = sellectedItemAmount.ToString();
         }
         else if (sellectedItemName == "Beetroot")
         {
-            sellectedSeedAmount = seed3Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
+            sellectedItemAmount = seed3Amount;
+            seedAmountText.text = sellectedItemAmount.ToString();
         }
         else if (sellectedItemName == "Lettuce")
         {
-            sellectedSeedAmount = seed4Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
+            sellectedItemAmount = seed4Amount;
+            seedAmountText.text = sellectedItemAmount.ToString();
         }
+        else
+        {
+            sellectedItemAmount = fertiliserAmount;
+            seedAmountText.text = sellectedItemAmount.ToString();
+        }   
     }
 }

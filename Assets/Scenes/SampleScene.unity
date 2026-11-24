@@ -1491,7 +1491,7 @@ GameObject:
   - component: {fileID: 854710934}
   - component: {fileID: 854710935}
   m_Layer: 5
-  m_Name: cropAmountBackground (1)
+  m_Name: crop2AmountBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1679,7 +1679,7 @@ GameObject:
   - component: {fileID: 1123722190}
   - component: {fileID: 1123722191}
   m_Layer: 5
-  m_Name: cropAmountBackground (3)
+  m_Name: crop4AmountBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1776,7 +1776,7 @@ GameObject:
   - component: {fileID: 1146355168}
   - component: {fileID: 1146355169}
   m_Layer: 5
-  m_Name: cropAmountBackground
+  m_Name: crop1AmountBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1873,7 +1873,7 @@ GameObject:
   - component: {fileID: 1169424140}
   - component: {fileID: 1169424141}
   m_Layer: 5
-  m_Name: cropAmountBackground (2)
+  m_Name: crop3AmountBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2743,7 +2743,7 @@ SpriteRenderer:
   m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0, b: 1, a: 1}
+  m_Color: {r: 0, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
