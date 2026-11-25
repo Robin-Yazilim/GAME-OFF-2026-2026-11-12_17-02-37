@@ -971,7 +971,7 @@ Transform:
   m_GameObject: {fileID: 574611773}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 480, y: -247, z: -3772.5}
+  m_LocalPosition: {x: 426.2, y: -246.2, z: -3772.5}
   m_LocalScale: {x: 83.7041, y: 83.7041, z: 27.901367}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1282,7 +1282,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -37
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -2948,6 +2948,10 @@ PrefabInstance:
       propertyPath: crop4AmountText
       value: 
       objectReference: {fileID: 299210600}
+    - target: {fileID: 381100648085294279, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4593983297702511265, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       propertyPath: m_Name
       value: player
