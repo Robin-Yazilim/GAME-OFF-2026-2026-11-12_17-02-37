@@ -6,7 +6,8 @@ using System.Reflection;
 
 public class ShopManager : MonoBehaviour
 {
-    public GameObject invPannel;
+    public GameObject ShopPannel;
+    public GameObject BuyPannel;
     private bool item_active;
     //private int qKeyPressCount = 0;
     private SpriteRenderer itemColor;
@@ -28,7 +29,8 @@ public class ShopManager : MonoBehaviour
 
     void Start()
     {
-        invPannel.SetActive(false);
+        ShopPannel
+.SetActive(false);
         MaxStack = 32;
         slotFull = new bool[slots.Length];
         slotItemNames = new string[slots.Length];
@@ -171,17 +173,21 @@ public class ShopManager : MonoBehaviour
     }
     void Update()
     {
-        if (!invPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
+        if (!ShopPannel
+.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
-            invPannel.SetActive(true);
+            ShopPannel
+    .SetActive(true);
             item_active = true;
             description = slots[7].transform.GetChild(3).gameObject;
             description.SetActive(false);
 
         }
-        else if (invPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
+        else if (ShopPannel
+.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
-            invPannel.SetActive(false);
+            ShopPannel
+    .SetActive(false);
             item_active = false;
             description = slots[7].transform.GetChild(3).gameObject;
             description.SetActive(false);
