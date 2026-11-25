@@ -21,7 +21,7 @@ public class cropGrowth : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        cropTile = FindNearestTile();
+        cropTile = transform.parent.gameObject;
         tileManager tileComponent = cropTile.GetComponent<tileManager>();
         if (!cropAttributes.isPickable)
         {
@@ -78,26 +78,5 @@ public class cropGrowth : MonoBehaviour
             currentColor.b,
             alpha
         );
-    }
-     public GameObject FindNearestTile()
-    {
-        GameObject[] Tiles = GameObject.FindGameObjectsWithTag("Tile");
-
-        GameObject closestTile = null;
-        float shortestDistance = 1f;
-        Vector2 currentPos = transform.position;
-
-        foreach (GameObject tile in Tiles)
-        {
-            float distance = Vector2.Distance(currentPos, tile.transform.position);
-
-            if (distance < shortestDistance)
-            {
-                shortestDistance = distance;
-                closestTile = tile;
-            }
-        }
-
-        return closestTile;
     }
 }
