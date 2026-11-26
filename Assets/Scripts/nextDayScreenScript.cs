@@ -11,6 +11,7 @@ public class nextDayScreenScript : MonoBehaviour
     int currentDay;
     int currentMoney;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,8 +24,10 @@ public class nextDayScreenScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (DayCycle.dayEnded)
+        if (DayCycle.dayEnded == true)
         {
+            playerMouvement.canMove = false;
+            gameObject.SetActive(true);
             currentMoney = moneyManager.money;
             dayQuota = DayCycle.dayquota;
             currentDay = DayCycle.currentDay;

@@ -6,6 +6,7 @@ public class playerMouvement : MonoBehaviour
     public float speed = 5f;
     private Collider2D backgroundCollider;
     private Collider2D playerCollider;
+    public static bool canMove = true;
 
     void Start()
     {
@@ -21,7 +22,7 @@ public class playerMouvement : MonoBehaviour
     void Update()
     {
         if (Keyboard.current == null) return;
-
+        if (canMove == false) return;
         if (Keyboard.current.wKey.isPressed)
             transform.Translate(Vector3.up * Time.deltaTime * speed);
 
