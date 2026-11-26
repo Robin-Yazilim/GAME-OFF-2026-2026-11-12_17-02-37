@@ -8,6 +8,8 @@ public class ShopManager : MonoBehaviour
 {
     public GameObject ShopPannel;
     public GameObject BuyPannel;
+
+    public GameObject SellPannel;
     private bool item_active;
     //private int qKeyPressCount = 0;
     private SpriteRenderer itemColor;
@@ -29,8 +31,8 @@ public class ShopManager : MonoBehaviour
 
     void Start()
     {
-        ShopPannel
-.SetActive(false);
+        ShopPannel.SetActive(false);
+        SellPannel.SetActive(false);
         MaxStack = 32;
         slotFull = new bool[slots.Length];
         slotItemNames = new string[slots.Length];
@@ -171,23 +173,33 @@ public class ShopManager : MonoBehaviour
         description.SetActive(true);
 
     }
+
+    public void ChangePannel(string Pannel)
+    {
+        if (Pannel = "Buy")
+        {
+            ShopPannel.SetActive(false);
+            BuyPannel.SetActive(true);
+        }
+        else if (Pannel = "Sell")
+        {
+            BuyPannel.SetActive(true);
+            ShopPannel.SetActive(false);
+        }
+    }
     void Update()
     {
-        if (!ShopPannel
-.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
+        if (!ShopPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
-            ShopPannel
-    .SetActive(true);
+            ShopPannel.SetActive(true);
             item_active = true;
             description = slots[7].transform.GetChild(3).gameObject;
             description.SetActive(false);
 
         }
-        else if (ShopPannel
-.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
+        else if (ShopPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
-            ShopPannel
-    .SetActive(false);
+            ShopPannel.SetActive(false);
             item_active = false;
             description = slots[7].transform.GetChild(3).gameObject;
             description.SetActive(false);
