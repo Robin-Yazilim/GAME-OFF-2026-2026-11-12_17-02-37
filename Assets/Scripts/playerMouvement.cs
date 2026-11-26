@@ -6,10 +6,11 @@ public class playerMouvement : MonoBehaviour
     public float speed = 5f;
     private Collider2D backgroundCollider;
     private Collider2D playerCollider;
-    public static bool canMove = true;
+    public static bool canMove;
 
     void Start()
     {
+        canMove = true;
         GameObject Background = GameObject.FindWithTag("Background");
         if (Background != null)
         {

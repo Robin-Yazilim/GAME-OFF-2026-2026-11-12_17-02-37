@@ -13,6 +13,9 @@ public class DayCycle : MonoBehaviour
     void Start()
     {
         sceneChanger = GetComponent<SceneChanger>();
+        Debug.Log("day length:");
+        Debug.Log(dayLength);
+        
 
         
     }
@@ -21,8 +24,12 @@ public class DayCycle : MonoBehaviour
     void Update()
     {
         CurrentDayTimer += Time.deltaTime;
+        Debug.Log(CurrentDayTimer);
+        
         if (CurrentDayTimer >= dayLength)
         {
+            Debug.Log("dayEnded");
+
             CurrentDayTimer = 0f;
 
             if (moneyManager.money >= dayquota)
