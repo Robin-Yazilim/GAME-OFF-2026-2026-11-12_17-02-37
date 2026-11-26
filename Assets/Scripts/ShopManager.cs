@@ -176,15 +176,15 @@ public class ShopManager : MonoBehaviour
 
     public void ChangePannel(string Pannel)
     {
-        if (Pannel = "Buy")
+        if (Pannel == "Buy")
         {
-            ShopPannel.SetActive(false);
+            SellPannel.SetActive(false);
             BuyPannel.SetActive(true);
         }
-        else if (Pannel = "Sell")
+        else if (Pannel == "Sell")
         {
-            BuyPannel.SetActive(true);
-            ShopPannel.SetActive(false);
+            BuyPannel.SetActive(false);
+            SellPannel.SetActive(true);
         }
     }
     void Update()
