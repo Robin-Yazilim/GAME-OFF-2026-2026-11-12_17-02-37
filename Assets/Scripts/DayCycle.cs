@@ -4,9 +4,10 @@ public class DayCycle : MonoBehaviour
 {
 
     public static float CurrentDayTimer;
-    public float dayLength = 30f; 
-    public int dayquota = 50;
+    public float dayLength = 180f; 
+    public static int dayquota = 0;
     public static int currentDay = 1;
+    public static bool dayEnded = false;
      private SceneChanger sceneChanger;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,7 +29,7 @@ public class DayCycle : MonoBehaviour
             {
                 moneyManager.money -= dayquota;
                 currentDay++;
-                //yeni güne geçmeliyiz
+                dayEnded = true;
             }
             else
             {
