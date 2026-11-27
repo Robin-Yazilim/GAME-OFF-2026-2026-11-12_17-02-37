@@ -31,8 +31,16 @@ public class cropGrowth : MonoBehaviour
             }
             if (gameObject.name.StartsWith("crop2"))
             {
-                int crop2Count = CountCropByName(FindAdjacent(), "crop2");
-                cropTimer += Time.deltaTime * 0.25f * crop2Count;
+                int adjacentcrop2Count = CountCropByName(FindAdjacent(), "crop2");
+                cropTimer += Time.deltaTime * 0.25f * adjacentcrop2Count;
+            }
+            if (gameObject.name.StartsWith("crop3"))
+            {
+                int adjacentcrop3count = CountCropByName(FindAdjacent(), "crop3");
+                int diognalcrop3count = CountCropByName(FindDiognal(), "crop3");
+                cropTimer += Time.deltaTime * 0.25f * diognalcrop3count;
+                cropTimer -= Time.deltaTime * 0.25f * adjacentcrop3count;
+
             }
             cropTimer += Time.deltaTime;
 
@@ -100,6 +108,32 @@ public class cropGrowth : MonoBehaviour
 
         return foundCrops;
     }
+
+       List<GameObject> FindDiognal()
+    {
+        List<GameObject> foundCrops = new List<GameObject>();
+        Vector2 position = transform.position;
+
+        Collider2D[] adjacentCrops = Physics2D.OverlapCircleAll(position, 1.5f);
+
+        foreach (Collider2D adjacentcrop in adjacentCrops)
+        {
+            if (adjacentcrop.gameObject == gameObject) continue;
+
+            if (adjacentcrop.CompareTag("crop"))
+            {
+                float distance = Vector2.Distance(position, adjacentcrop.transform.position);
+                if (distance > 1.1f)
+                {
+                    foundCrops.Add(adjacentcrop.gameObject);
+                }
+                
+            }
+        }
+
+        return foundCrops;
+    }
+
 
     int CountCropByName(List<GameObject> crops, string cropName)
     {

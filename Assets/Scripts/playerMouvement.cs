@@ -12,6 +12,7 @@ public class playerMouvement : MonoBehaviour
     void Start()
     {
         canMove = true;
+        canInteract = true;
         GameObject Background = GameObject.FindWithTag("Background");
         if (Background != null)
         {

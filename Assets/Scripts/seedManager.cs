@@ -55,12 +55,12 @@ public class seedManager : MonoBehaviour
             }
             else if (qKeyPressCount % 5 == 3)
             {
-                itemColor.color = new Color(0f, 1f, 0f);
+                itemColor.color = new Color(0f, 0f, 1f);
                 sellectedItemName = "Lettuce";
             }
             else if (qKeyPressCount % 5 == 4)
             {
-                itemColor.color = new Color(0f, 0f, 1f);
+                itemColor.color = new Color(0f, 1f, 0f);
                 sellectedItemName = "fertiliser";
             }
             qKeyPressCount++;
