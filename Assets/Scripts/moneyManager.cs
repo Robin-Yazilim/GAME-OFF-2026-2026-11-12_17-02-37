@@ -7,7 +7,7 @@ public class moneyManager : MonoBehaviour
     public static moneyManager Instance;
     public TextMeshProUGUI moneyText;
 
-    public static int money = 0;
+    public static int money = 60;
 
     void Awake()
     {
