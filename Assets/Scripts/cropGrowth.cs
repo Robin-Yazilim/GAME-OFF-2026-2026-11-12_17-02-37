@@ -102,7 +102,11 @@ public class cropGrowth : MonoBehaviour
 
             if (adjacentcrop.CompareTag("crop"))
             {
-                foundCrops.Add(adjacentcrop.gameObject);
+                float distance = Vector2.Distance(position, adjacentcrop.transform.position);
+                if (distance <= 1.1f)
+                {
+                    foundCrops.Add(adjacentcrop.gameObject);
+                }
             }
         }
 
