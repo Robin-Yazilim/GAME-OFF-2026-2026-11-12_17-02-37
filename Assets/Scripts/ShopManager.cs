@@ -189,6 +189,7 @@ public class ShopManager : MonoBehaviour
     }
     void Update()
     {
+        if (playerMouvement.canInteract == false) return;
         if (!ShopPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
             ShopPannel.SetActive(true);

@@ -7,6 +7,7 @@ public class playerMouvement : MonoBehaviour
     private Collider2D backgroundCollider;
     private Collider2D playerCollider;
     public static bool canMove;
+    public static bool canInteract;
 
     void Start()
     {

@@ -11,6 +11,7 @@ public class DayCycle : MonoBehaviour
     public TextMeshProUGUI moneyText;
     public TextMeshProUGUI dayText;
     public TextMeshProUGUI leftoverText;
+    public TextMeshProUGUI buttonText;
     int currentMoney;
     int leftoverMoney;
     public SceneChanger sceneChanger;
@@ -29,19 +30,28 @@ public class DayCycle : MonoBehaviour
     void Update()
     {
         CurrentDayTimer += Time.deltaTime;
-        Debug.Log(CurrentDayTimer);
         
         if (CurrentDayTimer >= dayLength)
         {
 
             
             playerMouvement.canMove = false;
+            playerMouvement.canInteract = false;
             nextDayPanel.SetActive(true);
             currentMoney = moneyManager.money;
             leftoverMoney = currentMoney - dayQuota;
-            moneyText.text = "Current Money: " + currentMoney.ToString();
+            moneyText.text =  "Money: " + currentMoney.ToString();
             dayText.text = "Days Passed: " + currentDay.ToString();
-            leftoverText.text = "Leftover Money: " + leftoverMoney.ToString();            
+            leftoverText.text = "Leftover Money: " + leftoverMoney.ToString();
+            if (moneyManager.money >= dayQuota)
+            {
+                buttonText.text = "Next Day...";
+            }
+            else
+            {
+                buttonText.text = "Main Menu";
+            }
+
         }
         
     }
@@ -53,6 +63,10 @@ public class DayCycle : MonoBehaviour
                 moneyManager.money -= dayQuota;
                 currentDay++;
                 CurrentDayTimer = 0f;
+                playerMouvement.canMove = true;
+                playerMouvement.canInteract = true;
+                nextDayPanel.SetActive(false);
+
 
             }
             else

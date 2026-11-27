@@ -29,6 +29,7 @@ public class seedManager : MonoBehaviour
 
     void Update()
     {
+        if (playerMouvement.canInteract == false)return;
         if (!item_active && Keyboard.current.qKey.wasPressedThisFrame)
         {
             sellectedItemObject.SetActive(true);

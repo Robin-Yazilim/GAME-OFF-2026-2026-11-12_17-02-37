@@ -16,6 +16,7 @@ public class cropPlanting : MonoBehaviour
 
     void Update()
     {
+        if (playerMouvement.canInteract == false)return;
         int sellectedItemAmount = seedManager.sellectedItemAmount;
         sellectedItemName = seedManager.sellectedItemName;
         if (Keyboard.current == null) return;

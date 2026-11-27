@@ -45,6 +45,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     void Update()
     {
+        if (playerMouvement.canInteract == false)return;
         GameObject closestCrop = FindNearestCrop();
         GameObject targetCrop = null;
 
