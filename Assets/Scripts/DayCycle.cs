@@ -12,6 +12,7 @@ public class DayCycle : MonoBehaviour
     public TextMeshProUGUI dayText;
     public TextMeshProUGUI leftoverText;
     public TextMeshProUGUI buttonText;
+    public TextMeshProUGUI dayQuotaText;
     public GameObject timeUI;
     private float timeAngle;
     int currentMoney;
@@ -45,14 +46,17 @@ public class DayCycle : MonoBehaviour
             playerMouvement.canInteract = false;
             nextDayPanel.SetActive(true);
             currentMoney = moneyManager.money;
-            leftoverMoney = Mathf.Abs(currentMoney - dayQuota);
-            moneyText.text =  "Money: " + currentMoney.ToString();
-            dayText.text = "Days Passed: " + currentDay.ToString();
-            leftoverText.text = "Leftover Money: " + leftoverMoney.ToString();
+            dayQuota = 50 + 50 * currentDay;
+            leftoverMoney = currentMoney - dayQuota;
             if(leftoverMoney <= 0)
             {
                 leftoverMoney = 0;
             }
+            moneyText.text =  "Money: " + currentMoney.ToString();
+            dayText.text = "Days Passed: " + currentDay.ToString();
+            leftoverText.text = "Leftover Money: " + leftoverMoney.ToString();
+            dayQuotaText.text = "Day Quota: " + dayQuota.ToString();
+
             if (moneyManager.money >= dayQuota)
             {
                 buttonText.text = "Next Day...";

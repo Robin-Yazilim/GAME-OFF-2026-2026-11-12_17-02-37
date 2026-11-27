@@ -1,5 +1,4 @@
-
-
+using System.Collections.Generic;
 using UnityEngine;
 
 public class cropGrowth : MonoBehaviour
@@ -23,19 +22,21 @@ public class cropGrowth : MonoBehaviour
     {
         cropTile = transform.parent.gameObject;
         tileManager tileComponent = cropTile.GetComponent<tileManager>();
+
         if (!cropAttributes.isPickable)
         {
             if (tileComponent != null && tileComponent.isFertilized)
             {
-                cropTimer += Time.deltaTime * 2f;
-            }
-            else
-            {
                 cropTimer += Time.deltaTime;
             }
+            if (gameObject.name.StartsWith("crop2"))
+            {
+                int crop2Count = CountCropByName(FindAdjacent(), "crop2");
+                cropTimer += Time.deltaTime * 0.25f * crop2Count;
+            }
+            cropTimer += Time.deltaTime;
 
-            float growthPercentage =
-                cropTimer / cropAttributes.cropGrowtime;
+            float growthPercentage = cropTimer / cropAttributes.cropGrowtime;
 
             if (growthPercentage <= 0.125f)
             {
@@ -79,4 +80,41 @@ public class cropGrowth : MonoBehaviour
             alpha
         );
     }
+
+   List<GameObject> FindAdjacent()
+    {
+        List<GameObject> foundCrops = new List<GameObject>();
+        Vector2 position = transform.position;
+
+        Collider2D[] adjacentCrops = Physics2D.OverlapCircleAll(position, 1.1f);
+
+        foreach (Collider2D adjacentcrop in adjacentCrops)
+        {
+            if (adjacentcrop.gameObject == gameObject) continue;
+
+            if (adjacentcrop.CompareTag("crop"))
+            {
+                foundCrops.Add(adjacentcrop.gameObject);
+            }
+        }
+
+        return foundCrops;
+    }
+
+    int CountCropByName(List<GameObject> crops, string cropName)
+    {
+        int count = 0;
+
+        foreach (GameObject crop in crops)
+        {
+            if (crop != null && crop.name.StartsWith(cropName))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
 }
+
