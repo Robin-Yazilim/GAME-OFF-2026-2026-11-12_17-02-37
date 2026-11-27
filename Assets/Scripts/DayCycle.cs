@@ -1,22 +1,27 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 public class DayCycle : MonoBehaviour
 {
 
     public static float CurrentDayTimer;
     public float dayLength = 10f; 
-    public static int dayquota = 0;
+    public static int dayQuota = 0;
     public static int currentDay = 0;
-    public static bool dayEnded = false;
-     private SceneChanger sceneChanger;
+    public TextMeshProUGUI moneyText;
+    public TextMeshProUGUI dayText;
+    public TextMeshProUGUI leftoverText;
+    int currentMoney;
+    int leftoverMoney;
+    private SceneChanger sceneChanger;
+    public GameObject nextDayPanel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         sceneChanger = GetComponent<SceneChanger>();
         Debug.Log("day length:");
         Debug.Log(dayLength);
-        
-
+        nextDayPanel.SetActive(false);
         
     }
 
@@ -28,15 +33,21 @@ public class DayCycle : MonoBehaviour
         
         if (CurrentDayTimer >= dayLength)
         {
-            Debug.Log("dayEnded");
 
             CurrentDayTimer = 0f;
 
-            if (moneyManager.money >= dayquota)
+            if (moneyManager.money >= dayQuota)
             {
-                moneyManager.money -= dayquota;
+                playerMouvement.canMove = false;
+                nextDayPanel.SetActive(true);
+                currentMoney = moneyManager.money;
+                leftoverMoney = currentMoney - dayQuota;
+
+                moneyText.text = "Current Money: " + currentMoney.ToString();
+                dayText.text = "Current Day: " + currentDay.ToString();
+                leftoverText.text = "Leftover Money: " + leftoverMoney.ToString();
+                moneyManager.money -= dayQuota;
                 currentDay++;
-                dayEnded = true;
             }
             else
             {

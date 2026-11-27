@@ -1422,7 +1422,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -37
+  m_SortingOrder: -1000
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -13206,6 +13206,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayCycle
   dayLength: 20
+  moneyText: {fileID: 1200001888}
+  dayText: {fileID: 2122958066}
+  leftoverText: {fileID: 892573331}
+  nextDayPanel: {fileID: 1681409812}
 --- !u!114 &1508891617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13418,7 +13422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.5882353}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.78431374}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13458,6 +13462,11 @@ MonoBehaviour:
   moneyText: {fileID: 1200001888}
   dayText: {fileID: 2122958066}
   leftoverText: {fileID: 892573331}
+  leftoverMoney: 0
+  dayQuota: 0
+  currentDay: 0
+  currentMoney: 0
+  dayEnded: 0
 --- !u!1 &1692474568
 GameObject:
   m_ObjectHideFlags: 0
@@ -14135,7 +14144,7 @@ PrefabInstance:
       objectReference: {fileID: 299210600}
     - target: {fileID: 381100648085294279, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4593983297702511265, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       propertyPath: m_Name
