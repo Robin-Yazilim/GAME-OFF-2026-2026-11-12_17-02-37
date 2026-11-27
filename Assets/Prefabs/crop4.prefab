@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 25240004359985213}
   - component: {fileID: 1680020892745807917}
   - component: {fileID: 184857571984281316}
+  - component: {fileID: -8958924002849568119}
   m_Layer: 0
   m_Name: crop4
   m_TagString: crop
@@ -110,8 +111,8 @@ MonoBehaviour:
   CropColor: {fileID: 7529045838596959117}
   CropTypes: 3
   CropAmount: 1
-  isPickable: 0
-  cropGrowtime: 10
+  isPickable: 1
+  cropGrowtime: 30
 --- !u!114 &184857571984281316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,6 +127,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::cropGrowth
   cropAttributes: {fileID: 1680020892745807917}
   cropTimer: 0
+  cropTile: {fileID: 0}
+--- !u!61 &-8958924002849568119
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4687903844045321613}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &7707958672275996336
 GameObject:
   m_ObjectHideFlags: 0
