@@ -6,7 +6,7 @@ public class seedManager : MonoBehaviour
     public GameObject sellectedItemObject;
     public GameObject invPannel;
     private bool item_active;
-    private int qKeyPressCount = 0;
+    public static int qKeyPressCount = 0;
     private SpriteRenderer itemColor;
     public static string sellectedItemName = "";
     public TextMeshProUGUI seedAmountText;
