@@ -21,10 +21,11 @@ public class moneyManager : MonoBehaviour
         }
     }
 
-    // Para eklemek için çağıracağımız fonksiyon
-    public void AddMoney(int amount)
+    //Eğer buysa -1 selse 1 giriyorsun hem çıkarmayı burdan yönetiyoruz hem eklemeyi
+    public void ManageMoney(int Sell_Buy, int amount)
     {
-        money += amount;
+        money += amount * Sell_Buy;
+
     }
     void Update()
     {

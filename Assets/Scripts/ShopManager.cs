@@ -9,6 +9,8 @@ public class ShopManager : MonoBehaviour
     public GameObject ShopPannel;
     public GameObject BuyPannel;
 
+    public string ActivePannel;
+
     public GameObject SellPannel;
     private bool item_active;
     //private int qKeyPressCount = 0;
@@ -24,113 +26,27 @@ public class ShopManager : MonoBehaviour
     public static int sellectedSeedAmount = 0;
 
     public int MaxStack;
+    private int ActiveSlot;
+    private int price;
 
     public GameObject[] slots;
     private bool[] slotFull;
     private string[] slotItemNames;
 
+    public moneyManager MoneyManager;
+
+    public seedManager SeedManager;
+
     void Start()
     {
+        ActivePannel = "Buy";
         ShopPannel.SetActive(false);
         SellPannel.SetActive(false);
         MaxStack = 32;
         slotFull = new bool[slots.Length];
         slotItemNames = new string[slots.Length];
         item_active = false;
-    }
-
-    public bool AddItem(Sprite itemIcon, string itemName)
-    {
-
-        for (int i = 0; i < slots.Length; i++)
-        {
-            seedAmountText = slots[i].transform.GetChild(2).GetComponent<TextMeshProUGUI>();
-
-            if (slotFull[i] && slotItemNames[i] == itemName && GetSeedAmount(slotItemNames[i]) <= MaxStack)
-            {
-                ChangeSeedAmount(itemName, 1, seedAmountText);
-                return true;
-            }
-        }
-        for (int i = 0; i < slots.Length; i++)
-        {
-            seedAmountText = slots[i].transform.GetChild(2).GetComponent<TextMeshProUGUI>();
-            if (!slotFull[i])
-            {
-                slotFull[i] = true;
-                slotItemNames[i] = itemName;
-
-                Image item = slots[i].transform.GetChild(0).GetComponent<Image>();
-                item.sprite = itemIcon;
-                item.enabled = true;
-
-                ChangeSeedAmount(itemName, 1, seedAmountText);
-                return true;
-            }
-        }
-
-        return false;
-        //Hem inventory maneglıyacak hem de slotlar doluysa false vericek
-    }
-
-    public bool UseItem(int slotIndex)
-    {
-        seedAmountText = slots[slotIndex].transform.GetChild(2).GetComponent<TextMeshProUGUI>();
-
-        if (slotIndex >= 0 || slotIndex <= slots.Length)
-        {
-            string itemName = slotItemNames[slotIndex];
-
-            if (GetSeedAmount(itemName) > 0)
-            {
-                ChangeSeedAmount(itemName, -1, seedAmountText);
-            }
-            //else if değil çünkü iki kez baksın istiyoruz
-            if (GetSeedAmount(itemName) <= 0)
-            {
-                slotFull[slotIndex] = false;
-                slotItemNames[slotIndex] = "";
-                Image item = slots[slotIndex].transform.GetChild(0).GetComponent<Image>();
-                item.sprite = null;
-                item.enabled = false;
-            }
-
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-
-    }
-
-    private void ChangeSeedAmount(string itemName, int change, TextMeshProUGUI AmountText)
-    {
-
-
-        if (itemName == "Carrot")
-        {
-            seed1Amount += change;
-            AmountText.text = seed1Amount.ToString();
-        }
-        else if (itemName == "Pooootato")
-        {
-            seed2Amount += change;
-            AmountText.text = seed2Amount.ToString();
-
-        }
-        else if (itemName == "Beetroot")
-        {
-            seed3Amount += change;
-            AmountText.text = seed3Amount.ToString();
-
-        }
-        else if (itemName == "Lettuce")
-        {
-            seed4Amount += change;
-            AmountText.text = seed4Amount.ToString();
-
-        }
+        Debug.Log("START==========");
     }
 
     private int GetSeedAmount(string itemName)
@@ -153,6 +69,40 @@ public class ShopManager : MonoBehaviour
             return seed4Amount;
         }
         return 0;
+    }
+    public void BuyItem(int Slot)
+    {
+        TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
+
+        if (int.TryParse(priceText.text, out price))
+        {
+            MoneyManager.ManageMoney(-1, price);
+            SeedManager.seedAmountText = slots[Slot].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[Slot];
+            Debug.Log("Buying İtem");
+        }
+        else
+        {
+            Debug.Log("could not et price");
+        }
+    }
+
+    public void SellItem(int Slot)
+    {
+        TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
+
+        if (int.TryParse(priceText.text, out price))
+        {
+            MoneyManager.ManageMoney(1, price);
+            SeedManager.seedAmountText = slots[Slot].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[Slot];
+            SeedManager.seedAmount_Change(Slot, -1); //Bunu item amountla değiştirmeli 
+            Debug.Log("Selling İtem");
+        }
+        else
+        {
+            Debug.Log("could not get price");
+        }
     }
 
     void ChangeBackground(int j)
@@ -180,11 +130,15 @@ public class ShopManager : MonoBehaviour
         {
             SellPannel.SetActive(false);
             BuyPannel.SetActive(true);
+            ActivePannel = "Buy";
+            Debug.Log("BUUY==========");
         }
         else if (Pannel == "Sell")
         {
             BuyPannel.SetActive(false);
             SellPannel.SetActive(true);
+            ActivePannel = "Sell";
+            Debug.Log("SELL==========");
         }
     }
     void Update()
@@ -208,71 +162,72 @@ public class ShopManager : MonoBehaviour
         }
         if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
         {
-
+            ActiveSlot = 1;
             ChangeBackground(0);
 
         }
         else if (item_active && Keyboard.current.digit2Key.wasPressedThisFrame)
         {
+            ActiveSlot = 2;
 
             ChangeBackground(1);
+
 
         }
 
         else if (item_active && Keyboard.current.digit3Key.wasPressedThisFrame)
         {
-
+            ActiveSlot = 3;
             ChangeBackground(2);
+
         }
 
         else if (item_active && Keyboard.current.digit4Key.wasPressedThisFrame)
         {
+            ActiveSlot = 4;
 
             ChangeBackground(3);
+
         }
         else if (item_active && Keyboard.current.digit5Key.wasPressedThisFrame)
         {
+            ActiveSlot = 5;
 
             ChangeBackground(4);
+
         }
         else if (item_active && Keyboard.current.digit6Key.wasPressedThisFrame)
         {
+            ActiveSlot = 6;
 
             ChangeBackground(5);
         }
         else if (item_active && Keyboard.current.digit7Key.wasPressedThisFrame)
         {
+            ActiveSlot = 7;
 
             ChangeBackground(6);
         }
         else if (item_active && Keyboard.current.digit8Key.wasPressedThisFrame)
         {
+            ActiveSlot = 8;
 
             ChangeBackground(7);
         }
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            if (ActivePannel == "Buy")
+            {
+                BuyItem(ActiveSlot - 1);
+            }
+            else
+            {
+                SellItem(ActiveSlot - 1);
+            }
 
-        /*
-        if (sellectedItemName == "Carrot")
-        {
-            sellectedSeedAmount = seed1Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
         }
-        else if (sellectedItemName == "Pooootato")
-        {
-            sellectedSeedAmount = seed2Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
-        }
-        else if (sellectedItemName == "Beetroot")
-        {
-            sellectedSeedAmount = seed3Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
-        }
-        else if (sellectedItemName == "Lettuce")
-        {
-            sellectedSeedAmount = seed4Amount;
-            seedAmountText.text = sellectedSeedAmount.ToString();
-        }
-        */
+
     }
 }
+
 
