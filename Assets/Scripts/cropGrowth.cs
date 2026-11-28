@@ -25,21 +25,25 @@ public class cropGrowth : MonoBehaviour
 
         if (!cropAttributes.isPickable)
         {
-            if (tileComponent != null && tileComponent.isFertilized)
+            if (tileComponent != null && tileComponent.isFertilized && gameObject.name.StartsWith("crop2"))
+            {
+                cropTimer += Time.deltaTime * 2;
+            }
+            else if (tileComponent != null && tileComponent.isFertilized)
             {
                 cropTimer += Time.deltaTime;
             }
-            if (gameObject.name.StartsWith("crop2"))
-            {
-                int adjacentcrop2Count = CountCropByName(FindAdjacent(), "crop2");
-                cropTimer += Time.deltaTime * 0.25f * adjacentcrop2Count;
-            }
             if (gameObject.name.StartsWith("crop3"))
             {
-                int adjacentcrop3count = CountCropByName(FindAdjacent(), "crop3");
-                int diognalcrop3count = CountCropByName(FindDiognal(), "crop3");
-                cropTimer += Time.deltaTime * 0.25f * diognalcrop3count;
-                cropTimer -= Time.deltaTime * 0.25f * adjacentcrop3count;
+                int adjacentcrop3Count = CountCropByName(FindAdjacent(), "crop3");
+                cropTimer += Time.deltaTime * 0.25f * adjacentcrop3Count;
+            }
+            if (gameObject.name.StartsWith("crop4"))
+            {
+                int adjacentcrop4count = CountCropByName(FindAdjacent(), "crop4");
+                int diognalcrop4count = CountCropByName(FindDiognal(), "crop4");
+                cropTimer += Time.deltaTime * 0.25f * diognalcrop4count;
+                cropTimer -= Time.deltaTime * 0.25f * adjacentcrop4count;
 
             }
             cropTimer += Time.deltaTime;
