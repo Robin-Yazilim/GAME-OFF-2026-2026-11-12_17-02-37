@@ -80,6 +80,8 @@ public class cropPlanting : MonoBehaviour
             {
                 tileComponent.isFertilized = true;
                 SeedManager.seedAmount_Change("fertiliser", -1);
+                SeedManager.seedAmount_toText(sellectedItemName);
+
             }
         }
     }
