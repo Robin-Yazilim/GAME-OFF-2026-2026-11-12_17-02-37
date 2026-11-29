@@ -119,6 +119,53 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &58348117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 58348119}
+  - component: {fileID: 58348118}
+  m_Layer: 0
+  m_Name: SeedManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &58348118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58348117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d5d166c2513aad438396e6aa490c744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::seedManager
+  sellectedItemObject: {fileID: 859653999}
+  invPannel: {fileID: 1394661971}
+  seedAmountText: {fileID: 275784496}
+--- !u!4 &58348119
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58348117}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.12302, y: -1.81999, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &220545942
 GameObject:
   m_ObjectHideFlags: 0
@@ -21042,6 +21089,7 @@ MonoBehaviour:
   crop2: {fileID: 8960557173205632525, guid: 8ac183431658b0549b59b2158925828e, type: 3}
   crop3: {fileID: 3868747933606145474, guid: ae85bb7c1e67bf1478a8109d3f098787, type: 3}
   crop4: {fileID: 4687903844045321613, guid: 987f3196fd09bbe42b9ff156d3816160, type: 3}
+  SeedManager: {fileID: 58348118}
 --- !u!114 &1508891616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22609,3 +22657,4 @@ SceneRoots:
   - {fileID: 1962866093}
   - {fileID: 220545946}
   - {fileID: 1201627575}
+  - {fileID: 58348119}

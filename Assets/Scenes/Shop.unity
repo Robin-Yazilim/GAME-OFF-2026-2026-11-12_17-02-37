@@ -11130,6 +11130,7 @@ MonoBehaviour:
   crop2: {fileID: 8960557173205632525, guid: 8ac183431658b0549b59b2158925828e, type: 3}
   crop3: {fileID: 3868747933606145474, guid: ae85bb7c1e67bf1478a8109d3f098787, type: 3}
   crop4: {fileID: 4687903844045321613, guid: 987f3196fd09bbe42b9ff156d3816160, type: 3}
+  SeedManager: {fileID: 742154766}
 --- !u!114 &1508891616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11913,7 +11914,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8235316152278814430, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_text
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

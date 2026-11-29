@@ -27,6 +27,11 @@ public class moneyManager : MonoBehaviour
         money += amount * Sell_Buy;
 
     }
+
+    public int MoneyAmount()
+    {
+        return money;
+    }
     void Update()
     {
         moneyText.text = "Money:" + money.ToString();

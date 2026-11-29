@@ -9,16 +9,17 @@ public class cropPlanting : MonoBehaviour
     public GameObject crop3;
     public GameObject crop4;
     private string sellectedItemName;
+    public seedManager SeedManager;
     void Start()
     {
-        
+
     }
 
     void Update()
     {
-        if (playerMouvement.canInteract == false)return;
-        int sellectedItemAmount = seedManager.sellectedItemAmount;
-        sellectedItemName = seedManager.sellectedItemName;
+        if (playerMouvement.canInteract == false) return;
+        int sellectedItemAmount = SeedManager.giveSelectedItemAmount();
+        sellectedItemName = SeedManager.giveSelectedItem();
         if (Keyboard.current == null) return;
 
         nearestTile = FindNearestTile();
@@ -27,51 +28,60 @@ public class cropPlanting : MonoBehaviour
 
         tileManager tileComponent = nearestTile.GetComponent<tileManager>();
 
-    
-        if (tileComponent != null && tileComponent.isPlanted == false){
+
+        if (tileComponent != null && tileComponent.isPlanted == false)
+        {
             if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
             {
-            Vector2 nearestTilePosition = nearestTile.transform.position;
-            string sellectedItemName = seedManager.sellectedItemName;
+                Vector2 nearestTilePosition = nearestTile.transform.position;
+                string sellectedItemName = SeedManager.giveSelectedItem(); //burası için func
 
-            GameObject plantedCrop = null;
+                GameObject plantedCrop = null;
 
-            if (sellectedItemName == "Carrot")
-            {
-                plantedCrop = Instantiate(crop1, nearestTilePosition, Quaternion.identity);
-                seedManager.seed1Amount--;
-            }
-            else if (sellectedItemName == "Pooootato")
-            {
-                plantedCrop = Instantiate(crop2, nearestTilePosition, Quaternion.identity);
-                seedManager.seed2Amount--;
-            }
-            else if (sellectedItemName == "Beetroot")
-            {
-                plantedCrop = Instantiate(crop3, nearestTilePosition, Quaternion.identity);
-                seedManager.seed3Amount--;
-            }
-            else if (sellectedItemName == "Lettuce")
-            {
-                plantedCrop = Instantiate(crop4, nearestTilePosition, Quaternion.identity);
-                seedManager.seed4Amount--;
-            }
-            if (plantedCrop != null && tileComponent != null && sellectedItemName != "fertiliser")
-            {
-                tileComponent.isPlanted = true;
-                plantedCrop.transform.SetParent(nearestTile.transform);
-            }
-           
+                if (sellectedItemName == "Carrot")
+                {
+                    plantedCrop = Instantiate(crop1, nearestTilePosition, Quaternion.identity);
+                    SeedManager.seedAmount_Change("seed1", -1);
+                    Debug.Log("Carrot planted");
+                    SeedManager.seedAmount_toText(sellectedItemName);
+                }
+                else if (sellectedItemName == "Pooootato")
+                {
+                    plantedCrop = Instantiate(crop2, nearestTilePosition, Quaternion.identity);
+                    SeedManager.seedAmount_Change("seed2", -1);
+                    SeedManager.seedAmount_toText(sellectedItemName);
+                    Debug.Log("Pooootato planted");
+                }
+                else if (sellectedItemName == "Beetroot")
+                {
+                    plantedCrop = Instantiate(crop3, nearestTilePosition, Quaternion.identity);
+                    SeedManager.seedAmount_Change("seed3", -1);
+                    SeedManager.seedAmount_toText(sellectedItemName);
+                    Debug.Log("Beetroot planted");
+                }
+                else if (sellectedItemName == "Lettuce")
+                {
+                    plantedCrop = Instantiate(crop4, nearestTilePosition, Quaternion.identity);
+                    SeedManager.seedAmount_Change("seed4", -1);
+                    SeedManager.seedAmount_toText(sellectedItemName);
+                }
+                if (plantedCrop != null && tileComponent != null && sellectedItemName != "fertiliser")
+                {
+                    tileComponent.isPlanted = true;
+                    plantedCrop.transform.SetParent(nearestTile.transform);
+                    SeedManager.seedAmount_toText(sellectedItemName);
+                }
+
             }
         }
         if (sellectedItemName == "fertiliser" && Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
+        {
+            if (tileComponent != null && tileComponent.isPlanted)
             {
-                if (tileComponent != null && tileComponent.isPlanted)
-                {
-                    tileComponent.isFertilized = true;
-                    seedManager.fertiliserAmount--;
-                }
+                tileComponent.isFertilized = true;
+                SeedManager.seedAmount_Change("fertiliser", -1);
             }
+        }
     }
 
     public GameObject FindNearestTile()

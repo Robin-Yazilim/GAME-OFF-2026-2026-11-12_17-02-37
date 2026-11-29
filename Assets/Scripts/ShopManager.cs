@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using TMPro;
 using System.Reflection;
 
+
 public class ShopManager : MonoBehaviour
 {
     public GameObject ShopPannel;
@@ -47,43 +48,31 @@ public class ShopManager : MonoBehaviour
         slotItemNames = new string[slots.Length];
         item_active = false;
         Debug.Log("START==========");
+        SeedManager.seedAmountText = slots[0].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+        SeedManager.sellectedItemObject = slots[0];
     }
 
-    private int GetSeedAmount(string itemName)
-    {
-        if (itemName == "Carrot")
-        {
-            return seed1Amount;
-
-        }
-        else if (itemName == "Pooootato")
-        {
-            return seed2Amount;
-        }
-        else if (itemName == "Beetroot")
-        {
-            return seed3Amount;
-        }
-        else if (itemName == "Lettuce")
-        {
-            return seed4Amount;
-        }
-        return 0;
-    }
     public void BuyItem(int Slot)
     {
-        TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
+        Debug.Log(MoneyManager.MoneyAmount());
+        if (MoneyManager.MoneyAmount() >= price)
+        {
+            TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
 
-        if (int.TryParse(priceText.text, out price))
-        {
-            MoneyManager.ManageMoney(-1, price);
-            SeedManager.seedAmountText = slots[Slot].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[Slot];
-            Debug.Log("Buying İtem");
-        }
-        else
-        {
-            Debug.Log("could not et price");
+            if (int.TryParse(priceText.text, out price))
+            {
+                MoneyManager.ManageMoney(-1, price);
+                SeedManager.seedAmount_Change(Slot, 1);
+                SeedManager.seedAmount_toText(Slot);
+
+
+
+                Debug.Log("Buying İtem");
+            }
+            else
+            {
+                Debug.Log("could not et price");
+            }
         }
     }
 
@@ -94,8 +83,6 @@ public class ShopManager : MonoBehaviour
         if (int.TryParse(priceText.text, out price))
         {
             MoneyManager.ManageMoney(1, price);
-            SeedManager.seedAmountText = slots[Slot].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[Slot];
             SeedManager.seedAmount_Change(Slot, -1); //Bunu item amountla değiştirmeli 
             Debug.Log("Selling İtem");
         }
@@ -113,13 +100,13 @@ public class ShopManager : MonoBehaviour
             {
                 background = slots[i].transform.GetChild(1).GetComponent<Image>();
                 background.color = new Color(0f, 0.7877651f, 0.8584906f);
-                description = slots[i].transform.GetChild(3).gameObject;
+                description = slots[i].transform.GetChild(4).gameObject;
                 description.SetActive(false);
             }
         }
         background = slots[j].transform.GetChild(1).GetComponent<Image>();
         background.color = new Color(0.51691f, 0.8737083f, 0.9056604f);
-        description = slots[j].transform.GetChild(3).gameObject;
+        description = slots[j].transform.GetChild(4).gameObject;
         description.SetActive(true);
 
     }
@@ -148,7 +135,7 @@ public class ShopManager : MonoBehaviour
         {
             ShopPannel.SetActive(true);
             item_active = true;
-            description = slots[7].transform.GetChild(3).gameObject;
+            description = slots[7].transform.GetChild(4).gameObject;
             description.SetActive(false);
 
         }
@@ -156,20 +143,24 @@ public class ShopManager : MonoBehaviour
         {
             ShopPannel.SetActive(false);
             item_active = false;
-            description = slots[7].transform.GetChild(3).gameObject;
+            description = slots[7].transform.GetChild(4).gameObject;
             description.SetActive(false);
 
         }
         if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
         {
             ActiveSlot = 1;
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(0);
 
         }
         else if (item_active && Keyboard.current.digit2Key.wasPressedThisFrame)
         {
-            ActiveSlot = 2;
 
+            ActiveSlot = 2;
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(1);
 
 
@@ -178,6 +169,8 @@ public class ShopManager : MonoBehaviour
         else if (item_active && Keyboard.current.digit3Key.wasPressedThisFrame)
         {
             ActiveSlot = 3;
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(2);
 
         }
@@ -185,33 +178,38 @@ public class ShopManager : MonoBehaviour
         else if (item_active && Keyboard.current.digit4Key.wasPressedThisFrame)
         {
             ActiveSlot = 4;
-
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(3);
 
         }
         else if (item_active && Keyboard.current.digit5Key.wasPressedThisFrame)
         {
             ActiveSlot = 5;
-
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(4);
 
         }
         else if (item_active && Keyboard.current.digit6Key.wasPressedThisFrame)
         {
             ActiveSlot = 6;
-
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(5);
         }
         else if (item_active && Keyboard.current.digit7Key.wasPressedThisFrame)
         {
             ActiveSlot = 7;
-
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(6);
         }
         else if (item_active && Keyboard.current.digit8Key.wasPressedThisFrame)
         {
             ActiveSlot = 8;
-
+            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
             ChangeBackground(7);
         }
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
