@@ -6,13 +6,10 @@ public class cropGrowth : MonoBehaviour
     public cropTypes cropAttributes;
     public float cropTimer;
     public GameObject cropTile;
-
-    private float CropAlpha; //bunu değiştirecez asıl spritelarla
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cropTimer = 0f;
-        CropAlpha = 255f; // bu niye var anamadım
         
 
     }

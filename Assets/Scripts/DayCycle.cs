@@ -23,8 +23,6 @@ public class DayCycle : MonoBehaviour
     void Start()
     {
         sceneChanger = GetComponent<SceneChanger>();
-        Debug.Log("day length:");
-        Debug.Log(dayLength);
         nextDayPanel.SetActive(false);
         
     }

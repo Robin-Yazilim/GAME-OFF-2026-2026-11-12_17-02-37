@@ -353,7 +353,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -4
+  m_SortingOrder: -3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1149,6 +1149,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2852f43ce972c2043b38cf225e9336a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cameraManager
+--- !u!1001 &528954279
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.28709
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.94317
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5528283933802908655, guid: 38fb3737d75802547b449fb225b65489, type: 3}
+      propertyPath: m_Name
+      value: tile
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 38fb3737d75802547b449fb225b65489, type: 3}
 --- !u!1 &574611773
 GameObject:
   m_ObjectHideFlags: 0
@@ -21285,7 +21342,6 @@ GameObject:
   - component: {fileID: 1681409813}
   - component: {fileID: 1681409815}
   - component: {fileID: 1681409814}
-  - component: {fileID: 1681409816}
   m_Layer: 5
   m_Name: NextDayPanel
   m_TagString: Untagged
@@ -21355,18 +21411,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1681409812}
   m_CullTransparentMesh: 1
---- !u!114 &1681409816
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1681409812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a948d376a4edc4445885efb05f6dc98e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::nextDayScreenScript
 --- !u!1 &1692474568
 GameObject:
   m_ObjectHideFlags: 0
@@ -21721,7 +21765,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -4
+  m_SortingOrder: -3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -22658,3 +22702,4 @@ SceneRoots:
   - {fileID: 220545946}
   - {fileID: 1201627575}
   - {fileID: 58348119}
+  - {fileID: 528954279}
