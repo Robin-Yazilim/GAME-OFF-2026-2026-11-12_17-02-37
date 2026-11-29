@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7b934985c74b043bd95ea0a68d77197c
+guid: d27ce6b0c7b0a4ba7905832a61f92277
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6886366809225412869
-    second: Market_0
+      213: 6148079800944433933
+    second: Market2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Market_0
+      name: Market2_0
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 0
-        width: 68
-        height: 45
+        width: 89
+        height: 66
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bfe341f5fd5be60a0800000000000000
-      internalID: -6886366809225412869
+      spriteID: d0b1c0a410e525550800000000000000
+      internalID: 6148079800944433933
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Market_0: -6886366809225412869
+      Market2_0: 6148079800944433933
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
