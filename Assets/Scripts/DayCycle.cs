@@ -5,7 +5,7 @@ public class DayCycle : MonoBehaviour
 {
 
     public static float CurrentDayTimer;
-    public float dayLength = 10f; 
+    public static float dayLength = 300f; 
     public static int dayQuota = 50;
     public static int currentDay = 1;
     public TextMeshProUGUI moneyText;
@@ -35,7 +35,10 @@ public class DayCycle : MonoBehaviour
         {
         timeAngle = ((CurrentDayTimer / dayLength) * -300f) - 120 ;
         }
+        if(timeUI != null)
+        {
         timeUI.transform.localRotation = Quaternion.Euler(0f, 0f, timeAngle);
+        }
         if (CurrentDayTimer >= dayLength)
         {
 
