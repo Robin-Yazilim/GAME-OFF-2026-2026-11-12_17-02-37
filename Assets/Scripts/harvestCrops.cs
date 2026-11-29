@@ -61,7 +61,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             }
         }
 
-
+        
         if (targetCrop != previousNearestCrop)
         {
 
@@ -70,7 +70,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 SpriteRenderer oldRenderer = previousNearestCrop.GetComponent<SpriteRenderer>();
                 if (oldRenderer != null)
                 {
-                    oldRenderer.color = new Color(1f, 1f, 1f, 0f);
+                    //oldRenderer.color = new Color(1f, 1f, 1f, 0f);
                 }
             }
 
@@ -84,9 +84,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
             SpriteRenderer cropRenderer = targetCrop.GetComponent<SpriteRenderer>();
             if (cropRenderer != null)
             {
-                cropRenderer.color = Color.white;
+                //cropRenderer.color = Color.white;
             }
         }
+        
 
         if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
