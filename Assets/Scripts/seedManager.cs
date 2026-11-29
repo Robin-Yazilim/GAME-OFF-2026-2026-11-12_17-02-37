@@ -220,6 +220,7 @@ public class seedManager : MonoBehaviour
     }
     void Update()
     {
+        Debug.Log(qKeyPressCount);
         if (playerMouvement.canInteract == false) return;
         if (!item_active && Keyboard.current.qKey.wasPressedThisFrame)
         {
@@ -274,6 +275,7 @@ public class seedManager : MonoBehaviour
                     seedAmount_toText(sellectedItemName);
                 }
             }
+            
             qKeyPressCount++;
         }
 

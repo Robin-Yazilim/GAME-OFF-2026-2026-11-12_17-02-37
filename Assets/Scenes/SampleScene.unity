@@ -1149,63 +1149,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2852f43ce972c2043b38cf225e9336a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cameraManager
---- !u!1001 &528954279
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.28709
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.94317
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1126862078910204315, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5528283933802908655, guid: 38fb3737d75802547b449fb225b65489, type: 3}
-      propertyPath: m_Name
-      value: tile
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 38fb3737d75802547b449fb225b65489, type: 3}
 --- !u!1 &574611773
 GameObject:
   m_ObjectHideFlags: 0
@@ -1216,7 +1159,6 @@ GameObject:
   m_Component:
   - component: {fileID: 574611776}
   - component: {fileID: 574611775}
-  - component: {fileID: 574611774}
   m_Layer: 5
   m_Name: Sellected Item Background
   m_TagString: Untagged
@@ -1224,21 +1166,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &574611774
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 574611773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d5d166c2513aad438396e6aa490c744, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::sellectedItemUIManager
-  sellectedItemObject: {fileID: 859653999}
-  invPannel: {fileID: 0}
-  seedAmountText: {fileID: 275784496}
 --- !u!212 &574611775
 SpriteRenderer:
   serializedVersion: 2
@@ -22702,4 +22629,3 @@ SceneRoots:
   - {fileID: 220545946}
   - {fileID: 1201627575}
   - {fileID: 58348119}
-  - {fileID: 528954279}
