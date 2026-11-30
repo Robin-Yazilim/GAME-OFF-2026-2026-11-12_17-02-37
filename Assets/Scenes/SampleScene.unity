@@ -21815,6 +21815,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 299210600}
     - target: {fileID: 381100648085294279, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 381100648085294279, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       propertyPath: m_SortingOrder
       value: -1
       objectReference: {fileID: 0}
@@ -21825,6 +21829,10 @@ PrefabInstance:
     - target: {fileID: 4593983297702511265, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6257748257848698618, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6257748257848698618, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       propertyPath: m_LocalPosition.x
