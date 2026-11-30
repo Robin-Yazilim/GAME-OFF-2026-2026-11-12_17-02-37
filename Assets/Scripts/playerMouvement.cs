@@ -48,13 +48,11 @@ public class playerMouvement : MonoBehaviour
         if (lastKeyPressed == "W")
         {
             walkinghorizontal = false;
-            animController.IsWalking(walkinghorizontal);
             transform.Translate(Vector3.up * Time.deltaTime * speed);
         }
         else if (lastKeyPressed == "S")
         {
             walkinghorizontal = false;
-            animController.IsWalking(walkinghorizontal);
             transform.Translate(Vector3.down * Time.deltaTime * speed);
         }
         else if (lastKeyPressed == "A")
