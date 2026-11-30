@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,9 +9,16 @@ public class playerMouvement : MonoBehaviour
     private Collider2D playerCollider;
     public static bool canMove;
     public static bool canInteract;
+    public bool walkinghorizontal;
+    public CharacterAnimController animController;
+    public Vector3 scale;
 
     void Start()
     {
+        Vector3 scale = transform.localScale;
+        Debug.Log(scale.x);
+
+        walkinghorizontal = false;
         canMove = true;
         canInteract = true;
         GameObject Background = GameObject.FindWithTag("Background");
@@ -27,16 +35,43 @@ public class playerMouvement : MonoBehaviour
         if (Keyboard.current == null) return;
         if (canMove == false) return;
         if (Keyboard.current.wKey.isPressed)
+        {
             transform.Translate(Vector3.up * Time.deltaTime * speed);
+        }
 
-        if (Keyboard.current.sKey.isPressed)
+
+        else if (Keyboard.current.sKey.isPressed)
+        {
             transform.Translate(Vector3.down * Time.deltaTime * speed);
+        }
 
-        if (Keyboard.current.aKey.isPressed)
+
+        else if (Keyboard.current.aKey.isPressed)
+        {
+
+            transform.localScale = new Vector3(5f, 5f, 5f);
+            walkinghorizontal = true;
+            animController.IsWalking(walkinghorizontal);
+            animController.IsIdle(1, false);
             transform.Translate(Vector3.left * Time.deltaTime * speed);
+        }
 
-        if (Keyboard.current.dKey.isPressed)
+
+        else if (Keyboard.current.dKey.isPressed)
+        {
+            transform.localScale = new Vector3(-5f, 5f, 5f);
+            walkinghorizontal = true;
+            animController.IsWalking(walkinghorizontal);
+            animController.IsIdle(1, false);
             transform.Translate(Vector3.right * Time.deltaTime * speed);
+        }
+        else
+        {
+            walkinghorizontal = false;
+            animController.IsWalking(walkinghorizontal);
+            animController.IsIdle(1, true);
+        }
+
 
         if (backgroundCollider != null)
         {
