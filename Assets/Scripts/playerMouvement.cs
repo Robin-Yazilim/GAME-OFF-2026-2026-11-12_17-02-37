@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +11,7 @@ public class playerMouvement : MonoBehaviour
     public bool walkinghorizontal;
     public CharacterAnimController animController;
     public Vector3 scale;
+    private string lastKeyPressed = ""; 
 
     void Start()
     {
@@ -34,30 +34,38 @@ public class playerMouvement : MonoBehaviour
     {
         if (Keyboard.current == null) return;
         if (canMove == false) return;
-        if (Keyboard.current.wKey.isPressed)
+
+        if (Keyboard.current.wKey.wasPressedThisFrame) lastKeyPressed = "W";
+        if (Keyboard.current.sKey.wasPressedThisFrame) lastKeyPressed = "S";
+        if (Keyboard.current.aKey.wasPressedThisFrame) lastKeyPressed = "A";
+        if (Keyboard.current.dKey.wasPressedThisFrame) lastKeyPressed = "D";
+
+        if (lastKeyPressed == "W" && !Keyboard.current.wKey.isPressed) lastKeyPressed = GetAnyPressedKey();
+        if (lastKeyPressed == "S" && !Keyboard.current.sKey.isPressed) lastKeyPressed = GetAnyPressedKey();
+        if (lastKeyPressed == "A" && !Keyboard.current.aKey.isPressed) lastKeyPressed = GetAnyPressedKey();
+        if (lastKeyPressed == "D" && !Keyboard.current.dKey.isPressed) lastKeyPressed = GetAnyPressedKey();
+
+        if (lastKeyPressed == "W")
         {
+            walkinghorizontal = false;
+            animController.IsWalking(walkinghorizontal);
             transform.Translate(Vector3.up * Time.deltaTime * speed);
         }
-
-
-        else if (Keyboard.current.sKey.isPressed)
+        else if (lastKeyPressed == "S")
         {
+            walkinghorizontal = false;
+            animController.IsWalking(walkinghorizontal);
             transform.Translate(Vector3.down * Time.deltaTime * speed);
         }
-
-
-        else if (Keyboard.current.aKey.isPressed)
+        else if (lastKeyPressed == "A")
         {
-
             transform.localScale = new Vector3(5f, 5f, 5f);
             walkinghorizontal = true;
             animController.IsWalking(walkinghorizontal);
             animController.IsIdle(1, false);
             transform.Translate(Vector3.left * Time.deltaTime * speed);
         }
-
-
-        else if (Keyboard.current.dKey.isPressed)
+        else if (lastKeyPressed == "D")
         {
             transform.localScale = new Vector3(-5f, 5f, 5f);
             walkinghorizontal = true;
@@ -71,7 +79,6 @@ public class playerMouvement : MonoBehaviour
             animController.IsWalking(walkinghorizontal);
             animController.IsIdle(1, true);
         }
-
 
         if (backgroundCollider != null)
         {
@@ -88,5 +95,14 @@ public class playerMouvement : MonoBehaviour
             clampedPosition.y = Mathf.Clamp(clampedPosition.y, minY, maxY);
             transform.position = clampedPosition;
         }
+    }
+
+    private string GetAnyPressedKey()
+    {
+        if (Keyboard.current.wKey.isPressed) return "W";
+        if (Keyboard.current.sKey.isPressed) return "S";
+        if (Keyboard.current.aKey.isPressed) return "A";
+        if (Keyboard.current.dKey.isPressed) return "D";
+        return "";
     }
 }
