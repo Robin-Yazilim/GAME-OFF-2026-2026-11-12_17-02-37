@@ -30,11 +30,10 @@ public class CharacterAnimController : MonoBehaviour
         }
     }
 
-    public void IsPlanting(bool Planting)
+    public void TriggerPlanting()
     {
-        anim.SetBool("Planting", Planting);
+        anim.SetTrigger("Plant");
     }
-
     // Update is called once per frame
     void Update()
     {

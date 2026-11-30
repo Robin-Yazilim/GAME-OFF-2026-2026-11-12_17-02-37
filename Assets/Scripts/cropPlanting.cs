@@ -10,8 +10,11 @@ public class cropPlanting : MonoBehaviour
     public GameObject crop4;
     private string sellectedItemName;
     public seedManager SeedManager;
+
+    public CharacterAnimController animController;
     void Start()
     {
+
 
     }
 
@@ -33,6 +36,8 @@ public class cropPlanting : MonoBehaviour
         {
             if (Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
             {
+
+                animController.TriggerPlanting();
                 Vector2 nearestTilePosition = nearestTile.transform.position;
                 string sellectedItemName = SeedManager.giveSelectedItem(); //burası için func
 
@@ -72,18 +77,27 @@ public class cropPlanting : MonoBehaviour
                     SeedManager.seedAmount_toText(sellectedItemName);
                 }
 
+
+
+
             }
+
         }
         if (sellectedItemName == "fertiliser" && Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
         {
             if (tileComponent != null && tileComponent.isPlanted)
             {
+
+                animController.TriggerPlanting();
+
                 tileComponent.isFertilized = true;
                 SeedManager.seedAmount_Change("fertiliser", -1);
                 SeedManager.seedAmount_toText(sellectedItemName);
 
             }
+
         }
+
     }
 
     public GameObject FindNearestTile()

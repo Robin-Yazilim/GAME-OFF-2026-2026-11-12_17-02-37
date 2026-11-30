@@ -20696,6 +20696,7 @@ MonoBehaviour:
   crop3: {fileID: 3868747933606145474, guid: ae85bb7c1e67bf1478a8109d3f098787, type: 3}
   crop4: {fileID: 4687903844045321613, guid: 987f3196fd09bbe42b9ff156d3816160, type: 3}
   SeedManager: {fileID: 58348118}
+  animController: {fileID: 1508891623}
 --- !u!114 &1508891616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20728,6 +20729,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddec7e827db945648f6c8ac59978fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
+--- !u!114 &1508891623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508891600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a53871928f9e840808b21bc0398fd765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1531471089
 GameObject:
   m_ObjectHideFlags: 0
@@ -21874,6 +21887,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6454316670731319534, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
+      propertyPath: animController
+      value: 
+      objectReference: {fileID: 1508891623}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21893,6 +21910,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4593983297702511265, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1508891617}
+    - targetCorrespondingSourceObject: {fileID: 4593983297702511265, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1508891623}
   m_SourcePrefab: {fileID: 100100000, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
