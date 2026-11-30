@@ -233,7 +233,7 @@ public class ShopManager : MonoBehaviour
                 ActiveSlot = 6;
                 HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-                ChangeBackground(6);
+                ChangeBackground(5);
 
             }
             else if (item_active && Keyboard.current.digit2Key.wasPressedThisFrame)
@@ -242,7 +242,7 @@ public class ShopManager : MonoBehaviour
                 ActiveSlot = 7;
                 HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-                ChangeBackground(7);
+                ChangeBackground(6);
 
             }
             else if (item_active && Keyboard.current.digit3Key.wasPressedThisFrame)
@@ -251,7 +251,7 @@ public class ShopManager : MonoBehaviour
                 ActiveSlot = 8;
                 HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-                ChangeBackground(8);
+                ChangeBackground(7);
 
             }
             else if (item_active && Keyboard.current.digit4Key.wasPressedThisFrame)
@@ -260,7 +260,7 @@ public class ShopManager : MonoBehaviour
                 ActiveSlot = 9;
                 HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-                ChangeBackground(9);
+                ChangeBackground(8);
 
             }
 

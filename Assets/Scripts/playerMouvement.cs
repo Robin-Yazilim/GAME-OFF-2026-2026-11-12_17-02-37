@@ -45,6 +45,9 @@ public class playerMouvement : MonoBehaviour
         if (lastKeyPressed == "A" && !Keyboard.current.aKey.isPressed) lastKeyPressed = GetAnyPressedKey();
         if (lastKeyPressed == "D" && !Keyboard.current.dKey.isPressed) lastKeyPressed = GetAnyPressedKey();
 
+
+        // animasyonlarla alakalı kısın burdan 81. satıra kadar
+    
         if (lastKeyPressed == "W")
         {
             walkinghorizontal = false;
