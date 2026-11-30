@@ -5,6 +5,7 @@ using TMPro;
 using System.Reflection;
 
 
+
 public class ShopManager : MonoBehaviour
 {
     public GameObject ShopPannel;
@@ -29,6 +30,7 @@ public class ShopManager : MonoBehaviour
     public int MaxStack;
     private int ActiveSlot;
     private int price;
+    private int sellAmount;
 
     public GameObject[] slots;
     private bool[] slotFull;
@@ -79,17 +81,31 @@ public class ShopManager : MonoBehaviour
     public void SellItem(int Slot)
     {
         TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
+        TMP_Text amount = slots[Slot].transform.GetChild(3).GetComponentInChildren<TMP_Text>();
 
-        if (int.TryParse(priceText.text, out price))
+        if (int.TryParse(amount.text, out sellAmount))
         {
-            MoneyManager.ManageMoney(1, price);
-            SeedManager.seedAmount_Change(Slot, -1); //Bunu item amountla değiştirmeli 
-            Debug.Log("Selling İtem");
+            if (sellAmount <= 0)
+            {
+
+                if (int.TryParse(priceText.text, out price))
+                {
+                    MoneyManager.ManageMoney(1, price);
+                    SeedManager.seedAmount_Change(Slot, -1); //Bunu item amountla değiştirmeli 
+                    SeedManager.seedAmount_toText(Slot);
+                    Debug.Log("Selling İtem");
+                }
+                else
+                {
+                    Debug.Log("could not get price");
+                }
+            }
+            else
+            {
+                Debug.Log("can't sell item yok sende ");
+            }
         }
-        else
-        {
-            Debug.Log("could not get price");
-        }
+
     }
 
     void ChangeBackground(int j)
@@ -131,6 +147,7 @@ public class ShopManager : MonoBehaviour
     void Update()
     {
         if (playerMouvement.canInteract == false) return;
+
         if (!ShopPannel.activeSelf && Keyboard.current.qKey.wasPressedThisFrame)
         {
             ShopPannel.SetActive(true);
@@ -147,71 +164,95 @@ public class ShopManager : MonoBehaviour
             description.SetActive(false);
 
         }
-        if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
+        if (ActivePannel == "Buy")
         {
-            ActiveSlot = 1;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(0);
+            if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
+            {
+                ActiveSlot = 1;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(0);
+
+            }
+            else if (item_active && Keyboard.current.digit2Key.wasPressedThisFrame)
+            {
+
+                ActiveSlot = 2;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(1);
+
+
+            }
+
+            else if (item_active && Keyboard.current.digit3Key.wasPressedThisFrame)
+            {
+                ActiveSlot = 3;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(2);
+
+            }
+
+            else if (item_active && Keyboard.current.digit4Key.wasPressedThisFrame)
+            {
+                ActiveSlot = 4;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(3);
+
+            }
+
+            else if (item_active && Keyboard.current.digit5Key.wasPressedThisFrame)
+            {
+                ActiveSlot = 5;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(4);
+
+            }
+        }
+        if (ActivePannel == "Sell")
+        {
+            if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
+            {
+                ActiveSlot = 6;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(6);
+
+            }
+            else if (item_active && Keyboard.current.digit2Key.wasPressedThisFrame)
+            {
+
+                ActiveSlot = 7;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(7);
+
+            }
+            else if (item_active && Keyboard.current.digit3Key.wasPressedThisFrame)
+            {
+
+                ActiveSlot = 8;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(8);
+
+            }
+            else if (item_active && Keyboard.current.digit4Key.wasPressedThisFrame)
+            {
+
+                ActiveSlot = 9;
+                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
+                ChangeBackground(9);
+
+            }
+
 
         }
-        else if (item_active && Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
 
-            ActiveSlot = 2;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(1);
-
-
-        }
-
-        else if (item_active && Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            ActiveSlot = 3;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(2);
-
-        }
-
-        else if (item_active && Keyboard.current.digit4Key.wasPressedThisFrame)
-        {
-            ActiveSlot = 4;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(3);
-
-        }
-        else if (item_active && Keyboard.current.digit5Key.wasPressedThisFrame)
-        {
-            ActiveSlot = 5;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(4);
-
-        }
-        else if (item_active && Keyboard.current.digit6Key.wasPressedThisFrame)
-        {
-            ActiveSlot = 6;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(5);
-        }
-        else if (item_active && Keyboard.current.digit7Key.wasPressedThisFrame)
-        {
-            ActiveSlot = 7;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(6);
-        }
-        else if (item_active && Keyboard.current.digit8Key.wasPressedThisFrame)
-        {
-            ActiveSlot = 8;
-            SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
-            SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
-            ChangeBackground(7);
-        }
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             if (ActivePannel == "Buy")
