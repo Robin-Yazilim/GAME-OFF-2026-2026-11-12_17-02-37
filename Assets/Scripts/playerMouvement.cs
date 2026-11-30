@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class playerMouvement : MonoBehaviour
 {
@@ -28,6 +29,7 @@ public class playerMouvement : MonoBehaviour
         }
 
         playerCollider = GetComponent<Collider2D>();
+        StartCoroutine(WalkRoutine(1.4f, "down"));
     }
 
     void Update()
@@ -46,7 +48,8 @@ public class playerMouvement : MonoBehaviour
         if (lastKeyPressed == "D" && !Keyboard.current.dKey.isPressed) lastKeyPressed = GetAnyPressedKey();
 
 
-        // animasyonlarla alakalı kısın burdan 81. satıra kadar
+        // animasyon ekliyecek olursan, en altta da walk routine diye bişi var ona da  ekler misin
+
     
         if (lastKeyPressed == "W")
         {
@@ -105,5 +108,61 @@ public class playerMouvement : MonoBehaviour
         if (Keyboard.current.aKey.isPressed) return "A";
         if (Keyboard.current.dKey.isPressed) return "D";
         return "";
+    }
+    private IEnumerator WalkRoutine(float duration, string direction)
+    {
+        canMove = false; 
+
+        yield return null; 
+
+        float timer = 0f;
+
+        while (timer < duration)
+        {
+            if (direction == "up")
+            {
+                walkinghorizontal = false;
+                transform.Translate(Vector3.up * Time.deltaTime * speed);
+            }
+            else if (direction == "down")
+            {
+                walkinghorizontal = false;
+                transform.Translate(Vector3.down * Time.deltaTime * speed);
+            }
+            else if (direction == "right")
+            {
+                transform.localScale = new Vector3(-5f, 5f, 5f);
+                walkinghorizontal = true;
+                if (animController != null)
+                {
+                    animController.IsWalking(walkinghorizontal);
+                    animController.IsIdle(1, false);
+                }
+                transform.Translate(Vector3.right * Time.deltaTime * speed);
+            }
+            else if (direction == "left")
+            {
+                transform.localScale = new Vector3(5f, 5f, 5f);
+                walkinghorizontal = true;
+                if (animController != null)
+                {
+                    animController.IsWalking(walkinghorizontal);
+                    animController.IsIdle(1, false);
+                }
+                transform.Translate(Vector3.left * Time.deltaTime * speed);
+            }
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        walkinghorizontal = false;
+        if (animController != null)
+        {
+            animController.IsWalking(false);
+            animController.IsIdle(1, true);
+        }
+
+        canMove = true;
     }
 }
