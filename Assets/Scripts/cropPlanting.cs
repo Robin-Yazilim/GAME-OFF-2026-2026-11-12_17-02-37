@@ -83,7 +83,7 @@ public class cropPlanting : MonoBehaviour
             }
 
         }
-        if (sellectedItemName == "fertiliser" && Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0)
+        if (sellectedItemName == "fertiliser" && Keyboard.current.spaceKey.wasPressedThisFrame && sellectedItemAmount > 0 && tileComponent.isFertilized == false)
         {
             if (tileComponent != null && tileComponent.isPlanted)
             {

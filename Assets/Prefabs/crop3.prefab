@@ -134,7 +134,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   doubleSpeedWhenFertilized: 0
-  bonusFromAdjacentSameCrop: 0
+  bonusFromAdjacentSameCrop: 1
   bonusDiagonalMinusAdjacentSameCrop: 0
 --- !u!61 &4304108732884959072
 BoxCollider2D:

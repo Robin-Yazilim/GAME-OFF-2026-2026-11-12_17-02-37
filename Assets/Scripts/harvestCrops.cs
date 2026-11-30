@@ -156,6 +156,7 @@ public class harvestCrops : MonoBehaviour
         GameObject targetCrop = null;
 
 
+
         if (closestCrop != null)
         {
             float distanceToCrop = Vector2.Distance(transform.position, closestCrop.transform.position);

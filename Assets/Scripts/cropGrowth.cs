@@ -11,7 +11,7 @@ public class cropGrowth : MonoBehaviour
     public SpriteRenderer cropSpriteRenderer;
     public Sprite[] growthStages = new Sprite[3];
 
-    public bool doubleSpeedWhenFertilized;
+    public bool tripleSpeedWhenFertilized;
     public bool bonusFromAdjacentSameCrop;
     public bool bonusDiagonalMinusAdjacentSameCrop;
 
@@ -20,6 +20,7 @@ public class cropGrowth : MonoBehaviour
 
     void Start()
     {
+        cropAttributes = GetComponent<cropTypes>();
         cropTimer = 0f;
         isPickable = false;
         selfPrefix = GetCropPrefix(gameObject.name);
@@ -45,8 +46,12 @@ public class cropGrowth : MonoBehaviour
         RefreshTileReference();
 
         float growthSpeedMultiplier = 1f;
+        if (tileComponent != null && tileComponent.isFertilized && tripleSpeedWhenFertilized == false)
+        {
+            growthSpeedMultiplier = 2f;
+        }
 
-        if (tileComponent != null && tileComponent.isFertilized && doubleSpeedWhenFertilized)
+        if (tileComponent != null && tileComponent.isFertilized && tripleSpeedWhenFertilized)
         {
             growthSpeedMultiplier = 2f;
         }
@@ -77,6 +82,10 @@ public class cropGrowth : MonoBehaviour
             ApplyGrowthStage(2);
             isPickable = true;
             cropTimer = 0f;
+        }
+        if (isPickable == true)
+        {
+            cropAttributes.isPickable = true;
         }
     }
 
