@@ -6,8 +6,8 @@ public class gridManager : MonoBehaviour
     [SerializeField] private GameObject tilePrefab;
     [SerializeField] private int gridWidth;
     [SerializeField] private int gridHeight;
-    [SerializeField] private int start_x;
-    [SerializeField] private int start_y;
+    [SerializeField] private float start_x;
+    [SerializeField] private float start_y;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,9 +25,9 @@ public class gridManager : MonoBehaviour
 
     void generateGrid()
     {
-        for (int x = start_x; x < (gridWidth + start_x); x++)
+        for (float x = start_x; x < (gridWidth + start_x); x++)
         {
-            for (int y = start_y; y < (gridHeight + start_y); y++)
+            for (float y = start_y; y < (gridHeight + start_y); y++)
             {
                 var spawnedTile = Instantiate(tilePrefab, new Vector3(x, y), Quaternion.identity);
                 spawnedTile.name = $"Tile {x} {y}";

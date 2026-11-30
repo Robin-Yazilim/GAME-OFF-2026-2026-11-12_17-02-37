@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -133,7 +133,7 @@ MonoBehaviour:
   - {fileID: -4404080068755422787, guid: 9ca94dd96f19a1f419e6d481482ac62a, type: 3}
   - {fileID: 7120372792348162060, guid: 296ae2d850ac33a4c81626bbc0bdce46, type: 3}
   - {fileID: -3002806036862448267, guid: 9405828fc5d884f4096b3dc9df014d0a, type: 3}
-  doubleSpeedWhenFertilized: 0
+  tripleSpeedWhenFertilized: 0
   bonusFromAdjacentSameCrop: 0
   bonusDiagonalMinusAdjacentSameCrop: 0
 --- !u!61 &-4367468321536337180
