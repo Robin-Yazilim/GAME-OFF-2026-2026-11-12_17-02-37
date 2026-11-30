@@ -2,18 +2,20 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class harvestCrops : MonoBehaviour
 {
     private GameObject previousNearestCrop = null;
     public float highlightDistance = 2f;
-    public static int crop1Amount = 0;
-    public static int crop2Amount = 0;
-    public static int crop3Amount = 0;
-    public static int crop4Amount = 0;
+    public static int crop1Amount = 4; //havuç
+    public static int crop2Amount = 0; //potato
+    public static int crop3Amount = 0; //beetroot
+    public static int crop4Amount = 0; //karpuz
     public TextMeshProUGUI crop1AmountText;
     public TextMeshProUGUI crop2AmountText;
     public TextMeshProUGUI crop3AmountText;
     public TextMeshProUGUI crop4AmountText;
+
+    public TextMeshProUGUI cropAmountText;
 
 
     void Start()
@@ -43,9 +45,113 @@ public class NewMonoBehaviourScript : MonoBehaviour
         return nearestCrop;
     }
 
+    public int giveItemAmount(string Crop)
+    {
+        if (Crop == "crop1Amount" || Crop == "carrot" || Crop == "havuç")
+        {
+            return crop1Amount;
+        }
+        else if (Crop == "crop2Amount" || Crop == "potato")
+        {
+            return crop2Amount;
+        }
+        else if (Crop == "crop3Amount" || Crop == "beetroot")
+        {
+            return crop3Amount;
+        }
+        else
+        {
+            return crop4Amount;
+        }
+    }
+
+    public int giveItemAmount(int Slot)
+    {
+        switch (Slot)
+        {
+            case 5:
+                return crop1Amount;
+            case 6:
+                return crop2Amount;
+            case 7:
+                return crop3Amount;
+            case 8:
+                return crop4Amount;
+            default:
+                return 0;
+        }
+    }
+
+    public void changeItemAmount(int Slot, int amount)
+    {
+        switch (Slot)
+        {
+            case 5:
+                crop1Amount += amount;
+                break;
+            case 6:
+                crop2Amount += amount;
+                break;
+            case 7:
+                crop3Amount += amount;
+                break;
+            case 8:
+                crop4Amount += amount;
+                break;
+            default:
+                Debug.LogWarning("Invalid slot number: " + Slot);
+                break;
+        }
+
+    }
+
+    public void changeItemAmount(string Crop, int amount)
+    {
+        if (Crop == "crop1Amount" || Crop == "carrot" || Crop == "havuç")
+        {
+            crop1Amount += amount;
+        }
+        else if (Crop == "crop2Amount" || Crop == "potato")
+        {
+            crop2Amount += amount;
+        }
+        if (Crop == "crop3Amount" || Crop == "beetroot")
+        {
+            crop3Amount += amount;
+        }
+        if (Crop == "crop4Amount" || Crop == "melon" || Crop == "karpuz")
+        {
+            crop4Amount += amount;
+        }
+
+    }
+
+    public void itemAmount_toText(int Slot)
+    {
+        switch (Slot)
+        {
+            case 5:
+                cropAmountText.text = crop1Amount.ToString();
+                break;
+            case 6:
+                cropAmountText.text = crop2Amount.ToString();
+                break;
+            case 7:
+                cropAmountText.text = crop3Amount.ToString();
+                break;
+            case 8:
+                cropAmountText.text = crop4Amount.ToString();
+                break;
+            default:
+                Debug.LogWarning("Invalid slot number: " + Slot);
+                break;
+        }
+
+    }
+
     void Update()
     {
-        if (playerMouvement.canInteract == false)return;
+        if (playerMouvement.canInteract == false) return;
         GameObject closestCrop = FindNearestCrop();
         GameObject targetCrop = null;
 
@@ -61,7 +167,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             }
         }
 
-        
+
         if (targetCrop != previousNearestCrop)
         {
 
@@ -87,7 +193,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 //cropRenderer.color = Color.white;
             }
         }
-        
+
 
         if (targetCrop != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
@@ -100,7 +206,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
                     tileManager tileComponent = parentTransform.GetComponent<tileManager>();
                     if (tileComponent != null)
                     {
-                        tileComponent.isPlanted = false; 
+                        tileComponent.isPlanted = false;
                     }
                 }
 
@@ -134,7 +240,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             crop3AmountText.text = crop3Amount.ToString();
             crop4AmountText.text = crop4Amount.ToString();
         }
-        
+
 
     }
 }

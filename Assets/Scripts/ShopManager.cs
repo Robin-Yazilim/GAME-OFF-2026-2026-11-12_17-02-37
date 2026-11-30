@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
 using System.Reflection;
+//using System.Diagnostics;
 
 
 
@@ -40,6 +41,8 @@ public class ShopManager : MonoBehaviour
 
     public seedManager SeedManager;
 
+    public harvestCrops HarvestCrops;
+
     void Start()
     {
         ActivePannel = "Buy";
@@ -50,8 +53,17 @@ public class ShopManager : MonoBehaviour
         slotItemNames = new string[slots.Length];
         item_active = false;
         Debug.Log("START==========");
+        for (int i = 0; i < 5; i++)
+
+        {
+            SeedManager.seedAmountText = slots[i].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+            SeedManager.seedAmountText.text = SeedManager.GiveSeedAmount(i).ToString();
+        }
+
         SeedManager.seedAmountText = slots[0].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
         SeedManager.sellectedItemObject = slots[0];
+
+
     }
 
     public void BuyItem(int Slot)
@@ -82,29 +94,20 @@ public class ShopManager : MonoBehaviour
     {
         TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
         TMP_Text amount = slots[Slot].transform.GetChild(3).GetComponentInChildren<TMP_Text>();
+        //Debug.Log("slot:" + Slot + "Price" + priceText.text);
 
-        if (int.TryParse(amount.text, out sellAmount))
+        if (int.TryParse(priceText.text, out price))
         {
-            if (sellAmount <= 0)
-            {
-
-                if (int.TryParse(priceText.text, out price))
-                {
-                    MoneyManager.ManageMoney(1, price);
-                    SeedManager.seedAmount_Change(Slot, -1); //Bunu item amountla değiştirmeli 
-                    SeedManager.seedAmount_toText(Slot);
-                    Debug.Log("Selling İtem");
-                }
-                else
-                {
-                    Debug.Log("could not get price");
-                }
-            }
-            else
-            {
-                Debug.Log("can't sell item yok sende ");
-            }
+            MoneyManager.ManageMoney(1, price);
+            HarvestCrops.changeItemAmount(Slot, -1); //Bunu item amountla değiştirmeli 
+            HarvestCrops.itemAmount_toText(Slot);
+            Debug.Log("Selling İtem");
         }
+        else
+        {
+            Debug.Log("could not get price");
+        }
+
 
     }
 
@@ -138,10 +141,21 @@ public class ShopManager : MonoBehaviour
         }
         else if (Pannel == "Sell")
         {
+
             BuyPannel.SetActive(false);
             SellPannel.SetActive(true);
             ActivePannel = "Sell";
             Debug.Log("SELL==========");
+            for (int i = 5; i <= 8; i++)
+            {
+
+
+                HarvestCrops.cropAmountText = slots[i].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                HarvestCrops.cropAmountText.text = HarvestCrops.giveItemAmount(i).ToString();
+                //Debug.Log(HarvestCrops.giveItemAmount(i) + "and" + i);
+
+
+            }
         }
     }
     void Update()
@@ -217,7 +231,7 @@ public class ShopManager : MonoBehaviour
             if (item_active && Keyboard.current.digit1Key.wasPressedThisFrame)
             {
                 ActiveSlot = 6;
-                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
                 ChangeBackground(6);
 
@@ -226,7 +240,7 @@ public class ShopManager : MonoBehaviour
             {
 
                 ActiveSlot = 7;
-                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
                 ChangeBackground(7);
 
@@ -235,7 +249,7 @@ public class ShopManager : MonoBehaviour
             {
 
                 ActiveSlot = 8;
-                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
                 ChangeBackground(8);
 
@@ -244,7 +258,7 @@ public class ShopManager : MonoBehaviour
             {
 
                 ActiveSlot = 9;
-                SeedManager.seedAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+                HarvestCrops.cropAmountText = slots[ActiveSlot - 1].transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
                 SeedManager.sellectedItemObject = slots[ActiveSlot - 1];
                 ChangeBackground(9);
 
@@ -259,8 +273,9 @@ public class ShopManager : MonoBehaviour
             {
                 BuyItem(ActiveSlot - 1);
             }
-            else
+            else if (ActivePannel == "Sell" && HarvestCrops.giveItemAmount(ActiveSlot - 1) > 0)
             {
+                Debug.Log("SELLling");
                 SellItem(ActiveSlot - 1);
             }
 

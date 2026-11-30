@@ -69,7 +69,7 @@ public class seedManager : MonoBehaviour
     {
         if (Slot == 0)
         {
-            sellectedItemAmount = seed3Amount;
+            sellectedItemAmount = seed1Amount;
             seedAmountText.text = sellectedItemAmount.ToString();
 
         }
@@ -83,7 +83,7 @@ public class seedManager : MonoBehaviour
             sellectedItemAmount = seed3Amount;
             seedAmountText.text = sellectedItemAmount.ToString();
         }
-        else if (Slot == 2)
+        else if (Slot == 3)
         {
             sellectedItemAmount = seed4Amount;
             seedAmountText.text = sellectedItemAmount.ToString();
@@ -129,10 +129,9 @@ public class seedManager : MonoBehaviour
 
     public int GiveSeedAmount(int Slot)
     {
-        Debug.Log(Slot);
         if (Slot == 0)
         {
-            return seed3Amount;
+            return seed1Amount;
 
         }
         else if (Slot == 1)
@@ -141,11 +140,11 @@ public class seedManager : MonoBehaviour
         }
         else if (Slot == 2)
         {
-            return seed4Amount;
+            return seed3Amount;
         }
         else if (Slot == 3)
         {
-            return seed1Amount;
+            return seed4Amount;
         }
         else if (Slot == 4)
         {
@@ -192,7 +191,7 @@ public class seedManager : MonoBehaviour
     {
         if (Slot == 0)
         {
-            seed3Amount += amount;
+            seed1Amount += amount;
             Debug.Log(seed3Amount);
 
         }
@@ -204,12 +203,12 @@ public class seedManager : MonoBehaviour
         }
         else if (Slot == 2)
         {
-            seed4Amount += amount;
+            seed3Amount += amount;
             Debug.Log(seed4Amount);
         }
         else if (Slot == 3)
         {
-            seed1Amount += amount;
+            seed4Amount += amount;
             Debug.Log(seed1Amount);
         }
         else if (Slot == 4)
