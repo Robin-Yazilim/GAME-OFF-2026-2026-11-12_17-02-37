@@ -20676,8 +20676,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
+  m_Offset: {x: -0.024840033, y: 0.15405197}
+  m_Size: {x: 0.13272212, y: 0.31737813}
   m_Direction: 0
 --- !u!114 &1508891611
 MonoBehaviour:
@@ -21631,6 +21631,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 220545946}
     m_Modifications:
     - target: {fileID: 175470734536801937, guid: 935009e386942c64289bc656a9a8c876, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5613424851114667450, guid: 6884bc534ca2249258652a6d800a30b4, type: 3}
+    - target: {fileID: 175470734536801937, guid: 935009e386942c64289bc656a9a8c876, type: 3}
       propertyPath: m_SortingOrder
       value: -5
       objectReference: {fileID: 0}
@@ -21648,19 +21652,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1054663219813940904, guid: 935009e386942c64289bc656a9a8c876, type: 3}
       propertyPath: m_LocalScale.x
-      value: 223.31747
+      value: 250.3175
       objectReference: {fileID: 0}
     - target: {fileID: 1054663219813940904, guid: 935009e386942c64289bc656a9a8c876, type: 3}
       propertyPath: m_LocalScale.y
-      value: 223.31747
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 1054663219813940904, guid: 935009e386942c64289bc656a9a8c876, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -411
+      value: -403.9
       objectReference: {fileID: 0}
     - target: {fileID: 1054663219813940904, guid: 935009e386942c64289bc656a9a8c876, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 239
+      value: 230.8
       objectReference: {fileID: 0}
     - target: {fileID: 1054663219813940904, guid: 935009e386942c64289bc656a9a8c876, type: 3}
       propertyPath: m_LocalPosition.z
