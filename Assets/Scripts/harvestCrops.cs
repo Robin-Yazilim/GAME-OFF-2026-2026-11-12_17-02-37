@@ -6,7 +6,7 @@ public class harvestCrops : MonoBehaviour
 {
     private GameObject previousNearestCrop = null;
     public float highlightDistance = 2f;
-    public static int crop1Amount = 4; //havuç
+    public static int crop1Amount = 0; //havuç
     public static int crop2Amount = 0; //potato
     public static int crop3Amount = 0; //beetroot
     public static int crop4Amount = 0; //karpuz

@@ -111,7 +111,8 @@ MonoBehaviour:
   CropTypes: 1
   CropAmount: 1
   isPickable: 0
-  cropGrowtime: 30
+  baseCropGrowtime: 30
+  cropGrowtime: 45
 --- !u!114 &2698902366203063971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133,7 +134,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  tripleSpeedWhenFertilized: 0
+  tripleSpeedWhenFertilized: 1
   bonusFromAdjacentSameCrop: 0
   bonusDiagonalMinusAdjacentSameCrop: 0
 --- !u!61 &7752881302517365819

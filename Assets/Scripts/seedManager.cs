@@ -10,11 +10,11 @@ public class seedManager : MonoBehaviour
     private SpriteRenderer itemColor;
     public static string sellectedItemName = "";
     public TextMeshProUGUI seedAmountText;
-    public static int seed1Amount = 5; //Carot
+    public static int seed1Amount = 6; //Carot
     public static int seed2Amount = 6; //Potato
-    public static int seed3Amount = 7; // Beetroot
-    public static int seed4Amount = 8; //karpuzzz
-    public static int fertiliserAmount = 9;
+    public static int seed3Amount = 6; // Beetroot
+    public static int seed4Amount = 6; //karpuzzz
+    public static int fertiliserAmount = 6;
     public static int sellectedItemAmount = 0;
 
 

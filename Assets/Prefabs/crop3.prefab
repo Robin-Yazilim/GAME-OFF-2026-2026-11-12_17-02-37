@@ -111,7 +111,8 @@ MonoBehaviour:
   CropTypes: 2
   CropAmount: 1
   isPickable: 0
-  cropGrowtime: 30
+  baseCropGrowtime: 30
+  cropGrowtime: 60
 --- !u!114 &8743179295533624115
 MonoBehaviour:
   m_ObjectHideFlags: 0

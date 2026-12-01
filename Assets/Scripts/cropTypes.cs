@@ -9,10 +9,11 @@ public class cropTypes : MonoBehaviour
 
     public bool isPickable;
 
-    public float cropGrowtime = 30f;
+    public float baseCropGrowtime = 30f;
+    public float cropGrowtime;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         if (crop != null && CropColor != null)
         {
@@ -21,7 +22,7 @@ public class cropTypes : MonoBehaviour
                 case CropTypes.Carrot:
                     crop.name = "crop1";
                     CropColor.color = new Color(1f, 0.5f, 0f);
-                    cropGrowtime = cropGrowtime * 1f;
+                    cropGrowtime = baseCropGrowtime * 1f;
                     isPickable = false;
                     //Bu crop colorları sonra farklı Assetlerle değiştirecez
                     break;
@@ -29,13 +30,13 @@ public class cropTypes : MonoBehaviour
                 case CropTypes.Pooootato:
                     crop.name = "crop2";
                     CropColor.color = new Color(0.8f, 0.7f, 0.5f);
-                    cropGrowtime = cropGrowtime * 1.5f;
+                    cropGrowtime = baseCropGrowtime * 1.5f;
                     isPickable = false;
                     break;
 
                 case CropTypes.Beetroot:
                     crop.name = "crop3";
-                    cropGrowtime = cropGrowtime * 2f;
+                    cropGrowtime = baseCropGrowtime * 2f;
                     CropColor.color = new Color(0.6f, 0.1f, 0.3f);
                     isPickable = false;
 
@@ -43,7 +44,7 @@ public class cropTypes : MonoBehaviour
 
                 case CropTypes.Lettuce:
                     crop.name = "crop4";
-                    cropGrowtime = cropGrowtime * 2.5f;
+                    cropGrowtime = baseCropGrowtime * 2.5f;
                     CropColor.color = Color.blue;
                     isPickable = false;
                     break;
@@ -54,6 +55,7 @@ public class cropTypes : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(cropGrowtime);
 
     }
 }

@@ -53,7 +53,7 @@ public class cropGrowth : MonoBehaviour
 
         if (tileComponent != null && tileComponent.isFertilized && tripleSpeedWhenFertilized)
         {
-            growthSpeedMultiplier = 2f;
+            growthSpeedMultiplier = 3f;
         }
 
         if (bonusFromAdjacentSameCrop && !string.IsNullOrEmpty(selfPrefix))
@@ -73,6 +73,7 @@ public class cropGrowth : MonoBehaviour
         growthSpeedMultiplier = Mathf.Max(0.1f, growthSpeedMultiplier);
 
         cropTimer += Time.deltaTime * growthSpeedMultiplier;
+        Debug.Log(gameObject.name + ": " + growthSpeedMultiplier);
 
         float progress = Mathf.Clamp01(cropTimer / cropAttributes.cropGrowtime);
         UpdateSpriteByProgress(progress);
