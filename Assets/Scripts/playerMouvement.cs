@@ -10,9 +10,10 @@ public class playerMouvement : MonoBehaviour
     public static bool canMove;
     public static bool canInteract;
     public bool walkinghorizontal;
+
     public CharacterAnimController animController;
     public Vector3 scale;
-    private string lastKeyPressed = ""; 
+    private string lastKeyPressed = "";
 
     void Start()
     {
@@ -50,15 +51,21 @@ public class playerMouvement : MonoBehaviour
 
         // animasyon ekliyecek olursan, en altta da walk routine diye bişi var ona da  ekler misin
 
-    
+
         if (lastKeyPressed == "W")
         {
             walkinghorizontal = false;
+            animController.WalkingBackward(true);
+            animController.WalkingForward(false);
+            animController.IsIdle(1, false);
             transform.Translate(Vector3.up * Time.deltaTime * speed);
         }
         else if (lastKeyPressed == "S")
         {
             walkinghorizontal = false;
+            animController.WalkingBackward(false);
+            animController.WalkingForward(true);
+            animController.IsIdle(1, false);
             transform.Translate(Vector3.down * Time.deltaTime * speed);
         }
         else if (lastKeyPressed == "A")
@@ -66,6 +73,8 @@ public class playerMouvement : MonoBehaviour
             transform.localScale = new Vector3(5f, 5f, 5f);
             walkinghorizontal = true;
             animController.IsWalking(walkinghorizontal);
+            animController.WalkingBackward(false);
+            animController.WalkingForward(false);
             animController.IsIdle(1, false);
             transform.Translate(Vector3.left * Time.deltaTime * speed);
         }
@@ -74,6 +83,8 @@ public class playerMouvement : MonoBehaviour
             transform.localScale = new Vector3(-5f, 5f, 5f);
             walkinghorizontal = true;
             animController.IsWalking(walkinghorizontal);
+            animController.WalkingBackward(false);
+            animController.WalkingForward(false);
             animController.IsIdle(1, false);
             transform.Translate(Vector3.right * Time.deltaTime * speed);
         }
@@ -81,6 +92,8 @@ public class playerMouvement : MonoBehaviour
         {
             walkinghorizontal = false;
             animController.IsWalking(walkinghorizontal);
+            animController.WalkingBackward(false);
+            animController.WalkingForward(false);
             animController.IsIdle(1, true);
         }
 
@@ -96,10 +109,10 @@ public class playerMouvement : MonoBehaviour
 
             if (canMove)
             {
-            Vector3 clampedPosition = transform.position;
-            clampedPosition.x = Mathf.Clamp(clampedPosition.x, minX, maxX);
-            clampedPosition.y = Mathf.Clamp(clampedPosition.y, minY, maxY);
-            transform.position = clampedPosition;
+                Vector3 clampedPosition = transform.position;
+                clampedPosition.x = Mathf.Clamp(clampedPosition.x, minX, maxX);
+                clampedPosition.y = Mathf.Clamp(clampedPosition.y, minY, maxY);
+                transform.position = clampedPosition;
             }
         }
     }
@@ -112,11 +125,11 @@ public class playerMouvement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed) return "D";
         return "";
     }
-    public  IEnumerator WalkRoutine(float duration, string direction)
+    public IEnumerator WalkRoutine(float duration, string direction)
     {
-        canMove = false; 
+        canMove = false;
 
-        yield return null; 
+        yield return null;
 
         float timer = 0f;
 
