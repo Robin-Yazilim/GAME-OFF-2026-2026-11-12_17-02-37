@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Reflection;
+
 public class seedManager : MonoBehaviour
 {
     public GameObject sellectedItemObject;
@@ -8,20 +10,29 @@ public class seedManager : MonoBehaviour
     private bool item_active;
     public static int qKeyPressCount = 0;
     private SpriteRenderer itemColor;
+    private SpriteRenderer SeedImage;
     public static string sellectedItemName = "";
     public TextMeshProUGUI seedAmountText;
-    public static int seed1Amount = 0; //Carot
-    public static int seed2Amount = 0; //Potato
-    public static int seed3Amount = 0; // Beetroot
-    public static int seed4Amount = 0; //karpuzzz
-    public static int fertiliserAmount = 0;
+    public static int seed1Amount = 6; //Carot
+    public static int seed2Amount = 6; //Potato
+    public static int seed3Amount = 6; // Beetroot
+    public static int seed4Amount = 6; //karpuzzz
+    public static int fertiliserAmount = 6;
     public static int sellectedItemAmount = 0;
+    public Sprite carrotSeed;
+    public Sprite potatSeed;
+    public Sprite beetrootSeed;
+    public Sprite melonSeed;
+    public Sprite fertiliser;
+
 
 
     void Start()
     {
 
+
         itemColor = sellectedItemObject.GetComponent<SpriteRenderer>();
+        SeedImage = sellectedItemObject.GetComponent<SpriteRenderer>();
         sellectedItemObject.SetActive(false);
         item_active = false;
         seedAmountText.gameObject.SetActive(false);
@@ -232,8 +243,11 @@ public class seedManager : MonoBehaviour
             {
                 if (itemColor != null)
                 {
-                    itemColor.color = new Color(1f, 0.5f, 0f);// 2d assetlerle değiştiririz
+                    //itemColor.color = new Color(1f, 0.5f, 0f);// 2d assetlerle değiştiririz
                     sellectedItemName = "Carrot";
+
+                    SeedImage.sprite = carrotSeed;
+
                     seedAmount_toText(sellectedItemName);
                 }
             }
@@ -241,8 +255,13 @@ public class seedManager : MonoBehaviour
             {
                 if (itemColor != null)
                 {
-                    itemColor.color = new Color(0.8f, 0.7f, 0.5f);
+                    //itemColor.color = new Color(0.8f, 0.7f, 0.5f);
                     sellectedItemName = "Pooootato";
+
+
+
+                    SeedImage.sprite = potatSeed;
+
                     seedAmount_toText(sellectedItemName);
                 }
             }
@@ -250,8 +269,9 @@ public class seedManager : MonoBehaviour
             {
                 if (itemColor != null)
                 {
-                    itemColor.color = new Color(0.6f, 0.1f, 0.3f);
+                    //itemColor.color = new Color(0.6f, 0.1f, 0.3f);
                     sellectedItemName = "Beetroot";
+                    SeedImage.sprite = beetrootSeed;
                     seedAmount_toText(sellectedItemName);
                 }
             }
@@ -259,8 +279,9 @@ public class seedManager : MonoBehaviour
             {
                 if (itemColor != null)
                 {
-                    itemColor.color = new Color(0f, 0f, 1f);
+                    //itemColor.color = new Color(0f, 0f, 1f);
                     sellectedItemName = "Lettuce";
+                    SeedImage.sprite = melonSeed;
                     seedAmount_toText(sellectedItemName);
                 }
             }
@@ -268,8 +289,9 @@ public class seedManager : MonoBehaviour
             {
                 if (itemColor != null)
                 {
-                    itemColor.color = new Color(0f, 1f, 0f);
+                    //itemColor.color = new Color(0f, 1f, 0f);
                     sellectedItemName = "fertiliser";
+                    SeedImage.sprite = fertiliser;
                     seedAmount_toText(sellectedItemName);
                 }
             }

@@ -151,6 +151,11 @@ MonoBehaviour:
   sellectedItemObject: {fileID: 859653999}
   invPannel: {fileID: 1394661971}
   seedAmountText: {fileID: 275784496}
+  carrotSeed: {fileID: 818719702872982134, guid: 2a38f587673e44ca68e1f25e32fda3da, type: 3}
+  potatSeed: {fileID: 1379307865932188433, guid: 0ec54cb3753dd441186f1dc8a487ff2c, type: 3}
+  beetrootSeed: {fileID: -244028933073968930, guid: 316b3784eb0394f59b624ad31729c6c0, type: 3}
+  melonSeed: {fileID: -6053131974547952348, guid: 9acb6400645434b42b8048d6a445302d, type: 3}
+  fertiliser: {fileID: -3009409853161015589, guid: a29889844151ce8458223d1ab8759561, type: 3}
 --- !u!4 &58348119
 Transform:
   m_ObjectHideFlags: 0
