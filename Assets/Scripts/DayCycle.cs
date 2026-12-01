@@ -5,7 +5,7 @@ public class DayCycle : MonoBehaviour
 {
 
     public static float CurrentDayTimer;
-    public static float dayLength = 300f; 
+    public static float dayLength = 30; 
     public static int dayQuota = 50;
     public static int currentDay = 1;
     public TextMeshProUGUI moneyText;
@@ -47,7 +47,7 @@ public class DayCycle : MonoBehaviour
             playerMouvement.canInteract = false;
             nextDayPanel.SetActive(true);
             currentMoney = moneyManager.money;
-            dayQuota = 50 + 50 * currentDay;
+            dayQuota = 50 + 10 * currentDay * currentDay;
             leftoverMoney = currentMoney - dayQuota;
             if(leftoverMoney <= 0)
             {
