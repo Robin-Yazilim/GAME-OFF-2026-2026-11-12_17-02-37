@@ -142,6 +142,9 @@ public class playerMouvement : MonoBehaviour
             }
             else if (direction == "down")
             {
+                animController.IsWalking(walkinghorizontal);
+                animController.WalkingBackward(false);
+                animController.WalkingForward(true);
                 walkinghorizontal = false;
                 transform.Translate(Vector3.down * Time.deltaTime * speed);
             }
