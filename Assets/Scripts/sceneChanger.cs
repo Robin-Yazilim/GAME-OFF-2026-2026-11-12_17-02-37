@@ -37,11 +37,9 @@ public class SceneChanger : MonoBehaviour
 
         if (playerScript != null)
         {
-            // "yield return" forces Unity to pause here for the full 1.4 seconds!
             yield return playerScript.StartCoroutine(playerScript.WalkRoutine(1.4f, "up"));
         }
 
-        // Only runs AFTER WalkRoutine completely finishes
         LoadSceneByName(targetSceneName);
     }
 
