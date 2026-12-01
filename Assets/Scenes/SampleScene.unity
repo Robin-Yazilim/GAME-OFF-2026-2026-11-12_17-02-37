@@ -22169,6 +22169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddec7e827db945648f6c8ac59978fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
+  playerScript: {fileID: 0}
   targetSceneName: 
 --- !u!114 &1508891623
 MonoBehaviour:
@@ -22182,6 +22183,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a53871928f9e840808b21bc0398fd765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1508891626 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6454316670731319534, guid: d9292446186924a2cb940c6c4b60f229, type: 3}
+  m_PrefabInstance: {fileID: 5986641307943911253}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508891600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be38ff818cbc11f43b154890ec037811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::playerMouvement
 --- !u!1 &1531471089
 GameObject:
   m_ObjectHideFlags: 0
@@ -22328,6 +22340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddec7e827db945648f6c8ac59978fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
+  playerScript: {fileID: 0}
   targetSceneName: 
 --- !u!1 &1641785545 stripped
 GameObject:
@@ -23364,9 +23377,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 601953590301058230, guid: 765b2aac2129bda45a1537cc2d63a88c, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1000
+      objectReference: {fileID: 0}
     - target: {fileID: 2486181253275133257, guid: 765b2aac2129bda45a1537cc2d63a88c, type: 3}
       propertyPath: m_Name
       value: SceneChangeTriger
+      objectReference: {fileID: 0}
+    - target: {fileID: 4115077104084080163, guid: 765b2aac2129bda45a1537cc2d63a88c, type: 3}
+      propertyPath: playerScript
+      value: 
+      objectReference: {fileID: 1508891626}
+    - target: {fileID: 7883166184155666707, guid: 765b2aac2129bda45a1537cc2d63a88c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7883166184155666707, guid: 765b2aac2129bda45a1537cc2d63a88c, type: 3}
       propertyPath: m_LocalPosition.x

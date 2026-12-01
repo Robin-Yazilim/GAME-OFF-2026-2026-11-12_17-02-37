@@ -94,10 +94,13 @@ public class playerMouvement : MonoBehaviour
             float minY = Background_Bounds.min.y + playerHalfSize.y;
             float maxY = Background_Bounds.max.y - playerHalfSize.y;
 
+            if (canMove)
+            {
             Vector3 clampedPosition = transform.position;
             clampedPosition.x = Mathf.Clamp(clampedPosition.x, minX, maxX);
             clampedPosition.y = Mathf.Clamp(clampedPosition.y, minY, maxY);
             transform.position = clampedPosition;
+            }
         }
     }
 
@@ -109,7 +112,7 @@ public class playerMouvement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed) return "D";
         return "";
     }
-    private IEnumerator WalkRoutine(float duration, string direction)
+    public  IEnumerator WalkRoutine(float duration, string direction)
     {
         canMove = false; 
 
@@ -156,7 +159,6 @@ public class playerMouvement : MonoBehaviour
             yield return null;
         }
 
-        walkinghorizontal = false;
         if (animController != null)
         {
             animController.IsWalking(false);
