@@ -27,7 +27,6 @@ public class SceneChanger : MonoBehaviour
         
             
             StartCoroutine(WalkThenChangeScene());
-            Debug.Log("walking finished");
         }
     }
     
