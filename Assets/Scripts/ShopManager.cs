@@ -66,29 +66,32 @@ public class ShopManager : MonoBehaviour
 
     }
 
-    public void BuyItem(int Slot)
+public void BuyItem(int Slot)
+{
+    TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
+    Debug.Log("Mevcut Para: " + MoneyManager.MoneyAmount());
+
+    if (priceText != null && int.TryParse(priceText.text, out price))
     {
-        Debug.Log(MoneyManager.MoneyAmount());
+
         if (MoneyManager.MoneyAmount() >= price)
         {
-            TMP_Text priceText = slots[Slot].transform.GetChild(2).GetComponentInChildren<TMP_Text>();
+            MoneyManager.ManageMoney(-1, price);
+            SeedManager.seedAmount_Change(Slot, 1);
+            SeedManager.seedAmount_toText(Slot);
 
-            if (int.TryParse(priceText.text, out price))
-            {
-                MoneyManager.ManageMoney(-1, price);
-                SeedManager.seedAmount_Change(Slot, 1);
-                SeedManager.seedAmount_toText(Slot);
-
-
-
-                Debug.Log("Buying İtem");
-            }
-            else
-            {
-                Debug.Log("could not et price");
-            }
+            Debug.Log("Buying İtem");
+        }
+        else
+        {
+            Debug.Log("not enough money!");
         }
     }
+    else
+    {
+        Debug.Log("could not get price");
+    }
+}
 
     public void SellItem(int Slot)
     {
