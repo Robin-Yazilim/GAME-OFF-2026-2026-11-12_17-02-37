@@ -13,6 +13,14 @@ public class CharacterAnimController : MonoBehaviour
     {
         anim.SetBool("Walk", Walking);
     }
+    public void WalkingForward(bool Walking)
+    {
+        anim.SetBool("WalkingForward", Walking);
+    }
+    public void WalkingBackward(bool Walking)
+    {
+        anim.SetBool("WalkingBackward", Walking);
+    }
 
     public void IsIdle(int idle, bool Idle) //1 for ılde1 ve 2 for ilde2
     {
