@@ -47,7 +47,7 @@ public class DayCycle : MonoBehaviour
             playerMouvement.canInteract = false;
             nextDayPanel.SetActive(true);
             currentMoney = moneyManager.money;
-            dayQuota = 50 + 10 * currentDay * currentDay;
+            dayQuota = 50 + 50 * currentDay * currentDay * currentDay;
             leftoverMoney = currentMoney - dayQuota;
             if(leftoverMoney <= 0)
             {
