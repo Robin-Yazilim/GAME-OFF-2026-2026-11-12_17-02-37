@@ -131,9 +131,9 @@ MonoBehaviour:
   isPickable: 0
   cropSpriteRenderer: {fileID: 0}
   growthStages:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: -6832078442279881449, guid: 1b1159cb140d866439141240a10825f2, type: 3}
+  - {fileID: -6200162304896330011, guid: b80e04286341ab14bba245ce538ab828, type: 3}
+  - {fileID: 2612383665505601816, guid: c394b611e7845fc42b9650b0adee7614, type: 3}
   tripleSpeedWhenFertilized: 1
   bonusFromAdjacentSameCrop: 0
   bonusDiagonalMinusAdjacentSameCrop: 0
