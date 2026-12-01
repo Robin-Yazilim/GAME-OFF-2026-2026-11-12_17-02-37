@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -131,9 +131,9 @@ MonoBehaviour:
   isPickable: 0
   cropSpriteRenderer: {fileID: 0}
   growthStages:
-  - {fileID: 3840669754812678891, guid: 40645036b3bc2b14b81c7bcb7a53c4ee, type: 3}
-  - {fileID: -3188702180127858350, guid: c2de81dc62ad0774bb50a609cb09ec2e, type: 3}
-  - {fileID: -1333439504715762810, guid: 37fd2f6b1437ca7439cf6adcec491059, type: 3}
+  - {fileID: -6511882372287116503, guid: c2de81dc62ad0774bb50a609cb09ec2e, type: 3}
+  - {fileID: -5629767217672821371, guid: 40645036b3bc2b14b81c7bcb7a53c4ee, type: 3}
+  - {fileID: -8778876911460762545, guid: f4a059940386add4da9eb16db5922f13, type: 3}
   tripleSpeedWhenFertilized: 0
   bonusFromAdjacentSameCrop: 0
   bonusDiagonalMinusAdjacentSameCrop: 1
