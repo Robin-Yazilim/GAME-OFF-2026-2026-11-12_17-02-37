@@ -16644,6 +16644,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Carrot
+      objectReference: {fileID: 0}
     - target: {fileID: 5232389469324288351, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_text
       value: '3
@@ -16738,6 +16742,11 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 4069780495804024496, guid: 0145539b7a1369043a6b056d5650118f, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: "\u0130t's the most avarage vegetable. Except I heard it makes your
+        eyes better."
+      objectReference: {fileID: 0}
     - target: {fileID: 8235316152278814430, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_text
       value: '1
@@ -17492,6 +17501,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.37166253
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Patoto
+      objectReference: {fileID: 0}
     - target: {fileID: 4782777560940893308, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -104.29996
@@ -17595,6 +17608,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1881480615590608629, guid: 88713d76d0dbe444e83c3d6732f7c8ef, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Who doesn't like a potato but it's even better with fertilizer
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17628,6 +17645,10 @@ PrefabInstance:
     - target: {fileID: 893850193423527074, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Color.r
       value: 0.40503737
+      objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Watermelon
       objectReference: {fileID: 0}
     - target: {fileID: 4264768694271692700, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_SizeDelta.x
@@ -17747,6 +17768,11 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -7110062299922163855, guid: 2b6459bb8b013f743b0ae491dcdf2045, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Watermelons are huge so they don't like their side neighbors but they
+        love their diognal ones.
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17790,6 +17816,10 @@ PrefabInstance:
     - target: {fileID: 893850193423527074, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Color.r
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Beetroot
       objectReference: {fileID: 0}
     - target: {fileID: 4264768694271692700, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_SizeDelta.x
@@ -17909,6 +17939,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 2555367647144294544, guid: 56fba12eac3ab29458981c126b22709f, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Did you know beetroots love to be in touch with other beetroots?
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
