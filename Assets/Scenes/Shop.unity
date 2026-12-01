@@ -1237,6 +1237,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Beetroot
+      objectReference: {fileID: 0}
     - target: {fileID: 4264768694271692700, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 18.37
@@ -1351,11 +1355,15 @@ PrefabInstance:
     - target: {fileID: 5627551669984507787, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5076493575199461431, guid: 6fe02a9a532ef4020902312bd09a572a, type: 3}
+      objectReference: {fileID: -244028933073968930, guid: 316b3784eb0394f59b624ad31729c6c0, type: 3}
     - target: {fileID: 7918365708627988710, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5076493575199461431, guid: 6fe02a9a532ef4020902312bd09a572a, type: 3}
+      objectReference: {fileID: -244028933073968930, guid: 316b3784eb0394f59b624ad31729c6c0, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Used to plant beetroot
+      objectReference: {fileID: 0}
     - target: {fileID: 8235316152278814430, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_text
       value: 5
@@ -16357,6 +16365,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.40503737
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Watermelon
+      objectReference: {fileID: 0}
     - target: {fileID: 4264768694271692700, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 18.05
@@ -16464,11 +16476,15 @@ PrefabInstance:
     - target: {fileID: 5627551669984507787, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 8532703672136922592, guid: a4e3725c490544632938cb490fc85a55, type: 3}
+      objectReference: {fileID: -6053131974547952348, guid: 9acb6400645434b42b8048d6a445302d, type: 3}
     - target: {fileID: 7918365708627988710, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 8532703672136922592, guid: a4e3725c490544632938cb490fc85a55, type: 3}
+      objectReference: {fileID: -6053131974547952348, guid: 9acb6400645434b42b8048d6a445302d, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Used to plant watermelon
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16645,6 +16661,12 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.37166253
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: 'Potato
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 4782777560940893308, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -104.29996
@@ -16743,11 +16765,17 @@ PrefabInstance:
     - target: {fileID: 5627551669984507787, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3573036208370857778, guid: 4acdda5110fe140ce9e1a7d61a501496, type: 3}
+      objectReference: {fileID: 1379307865932188433, guid: 0ec54cb3753dd441186f1dc8a487ff2c, type: 3}
     - target: {fileID: 7918365708627988710, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3573036208370857778, guid: 4acdda5110fe140ce9e1a7d61a501496, type: 3}
+      objectReference: {fileID: 1379307865932188433, guid: 0ec54cb3753dd441186f1dc8a487ff2c, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: 'Used to plant potato
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 8235316152278814430, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_text
       value: '5
@@ -17047,6 +17075,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.37046102
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Fertilizer
+      objectReference: {fileID: 0}
     - target: {fileID: 4264768694271692700, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 18.44
@@ -17160,6 +17192,18 @@ PrefabInstance:
     - target: {fileID: 5392118245545850338, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5627551669984507787, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3009409853161015589, guid: a29889844151ce8458223d1ab8759561, type: 3}
+    - target: {fileID: 7918365708627988710, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3009409853161015589, guid: a29889844151ce8458223d1ab8759561, type: 3}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Makes othes crops grow faster.
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18515,6 +18559,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3470785346231691935, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Carrot seeds
+      objectReference: {fileID: 0}
     - target: {fileID: 5079856959328264988, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -18612,14 +18660,18 @@ PrefabInstance:
     - target: {fileID: 5627551669984507787, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 2950869812727453837, guid: 065187427ca264bd0b94192ac049bab6, type: 3}
+      objectReference: {fileID: 818719702872982134, guid: 2a38f587673e44ca68e1f25e32fda3da, type: 3}
     - target: {fileID: 7918365708627988710, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 2950869812727453837, guid: 065187427ca264bd0b94192ac049bab6, type: 3}
+      objectReference: {fileID: 818719702872982134, guid: 2a38f587673e44ca68e1f25e32fda3da, type: 3}
     - target: {fileID: 7918365708627988710, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8076992983313157800, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
+      propertyPath: m_text
+      value: Used to plant carrots
       objectReference: {fileID: 0}
     - target: {fileID: 8235316152278814430, guid: 8ee9e4a014b1744e4ad57638b8a1d51f, type: 3}
       propertyPath: m_text

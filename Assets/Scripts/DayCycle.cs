@@ -5,7 +5,7 @@ public class DayCycle : MonoBehaviour
 {
 
     public static float CurrentDayTimer;
-    public static float dayLength = 30; 
+    public static float dayLength = 300f; 
     public static int dayQuota = 50;
     public static int currentDay = 1;
     public TextMeshProUGUI moneyText;
